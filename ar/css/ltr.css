@@ -1,0 +1,215 @@
+/* ==========================================================================
+   ltr.css — the English direction layer
+   --------------------------------------------------------------------------
+   Loaded LAST on the four /en/ pages, and nowhere else. It never rewrites the
+   Arabic CSS; it neutralises the physical properties that were written for a
+   right-to-left page and would point the wrong way once html[dir="ltr"] is on
+   the document.
+
+   Three kinds of override live here, nothing else:
+
+   1. DIRECTION   main.css pins `direction: rtl` on <body> and four section
+                  files pin it on their own blocks. In LTR those blocks would
+                  still lay out RTL, so they are reset to ltr — the same
+                  declaration, mirrored.
+   2. SIDES       padding-left / margin-right / left: … written for RTL. Each
+                  one is swapped for its LTR twin, keeping the same number, so
+                  the geometry mirrors instead of growing or shrinking.
+   3. FURNITURE   two flourishes have a handedness: the image-shine sweep and
+                  the hero panel's seam. Both are mirrored so they still enter
+                  from the inline-start and stay opaque at the seam.
+
+   Nothing here introduces a colour, a font, a size or a shadow. Every value is
+   either the mirror of an existing one or a token already in identity.css.
+   ========================================================================== */
+
+/* ==========================================================================
+   1. DIRECTION
+   ========================================================================== */
+
+/* main.css sets `direction: rtl` on the body itself, so the html attribute
+   alone is not enough: the whole page would keep the Arabic flow. */
+html[dir="ltr"] body {
+  direction: ltr;
+}
+
+/* The registration form is pinned to rtl three times: the column, the fields
+   and the button. Inputs must follow the page in English, otherwise the caret,
+   the placeholder and the typed text start on the wrong side. */
+html[dir="ltr"] .booking-form-col,
+html[dir="ltr"] .booking-field input,
+html[dir="ltr"] .booking-field select,
+html[dir="ltr"] .booking-field textarea,
+html[dir="ltr"] .booking-btn {
+  direction: ltr;
+}
+
+/* The offers band is pinned to rtl twice: the heading block and the list. */
+html[dir="ltr"] .offers-top,
+html[dir="ltr"] .offers-list {
+  direction: ltr;
+}
+
+/* why-us.css keeps the plate on the left and the feed on the right by setting
+   ltr on the grid and flipping every child back to rtl. In English the
+   children stay ltr, so only that flip is neutralised — the grid order, which
+   the plate/feed geometry depends on, is untouched. */
+html[dir="ltr"] .wu-bento *,
+html[dir="ltr"] .wu-bento,
+html[dir="ltr"] .wu-quotes {
+  direction: ltr;
+}
+
+/* ==========================================================================
+   2. SIDES
+   ========================================================================== */
+
+/* --- about ---------------------------------------------------------------
+   The photo column is built like a stack of two plates: the tall one is inset
+   on one side to leave a well, and the small one drops into that well. In RTL
+   the well is on the left; in LTR it moves to the right, so both the padding
+   and the auto margin swap sides. */
+html[dir="ltr"] .about-img-primary {
+  padding-left: 0;
+  padding-right: 200px;
+}
+
+html[dir="ltr"] .about-img-secondary {
+  margin-left: auto;
+  margin-right: 0;
+}
+
+@media (max-width: 768px) {
+  html[dir="ltr"] .about-img-primary {
+    padding-left: 0;
+    padding-right: 120px;
+  }
+}
+
+/* --- booking -------------------------------------------------------------
+   The select's arrow is painted on the left in RTL, with the text padded
+   clear of it on the same side. Mirrored for LTR: arrow right, text clear on
+   the right, normal field padding restored on the left. */
+html[dir="ltr"] .booking-field select {
+  background-position: right 18px center;
+  padding-left: 20px;
+  padding-right: 40px;
+}
+
+/* --- faq -----------------------------------------------------------------
+   The question is a full-width button; its label was aligned to the right
+   edge for RTL. */
+html[dir="ltr"] .faq-q {
+  text-align: left;
+}
+
+/* The heading is locked to one line because «الأسئلة المتكررة» fits a phone.
+   "Frequently asked questions" does not — at 375 it is 466px wide at the
+   section's own 36px — so the English heading is allowed to wrap. Nothing
+   else changes: it still sits on one line wherever the column is wide enough. */
+html[dir="ltr"] .faq-heading {
+  white-space: normal;
+}
+
+/* --- services ------------------------------------------------------------
+   The footer line is "6 · topics — taught across four sessions — link". The
+   count chip and the link each carry a margin on the side that faced the
+   Arabic sentence; both swap. */
+html[dir="ltr"] .services-footer p span {
+  margin-left: 0;
+  margin-right: 8px;
+}
+
+html[dir="ltr"] .services-footer p a {
+  margin-right: 0;
+  margin-left: 6px;
+}
+
+/* --- why-choose ----------------------------------------------------------
+   The two plates sit on a sky block that fills the bottom-left corner; the
+   wrapper is padded on that side so the block shows through. Both move to the
+   right in LTR. */
+html[dir="ltr"] .why-choose-images {
+  padding: 0 28px 28px 0;
+}
+
+html[dir="ltr"] .why-choose-images::before {
+  left: auto;
+  right: 0;
+}
+
+/* The contact line ends in a link that carried its gap on the Arabic side. */
+html[dir="ltr"] .why-contact-text p a {
+  margin-right: 0;
+  margin-left: 6px;
+}
+
+/* --- why-us --------------------------------------------------------------
+   The caption's icon sits before its label, so the 4px optical gap belongs on
+   the trailing side, not the leading one. The before/after plate is left
+   alone on purpose: its clip and its divider are measured in physical pixels
+   by js/why-us.js, so it reads identically in both directions. */
+html[dir="ltr"] .wu-ba-meta i {
+  margin-left: 0;
+  margin-right: 4px;
+}
+
+/* --- workshop hero -------------------------------------------------------
+   The breadcrumb's last item is the workshop title, which is longer in English
+   than «ورشة قراءة حركة السعر»: at the section's own 13px the three items wrap
+   and the leading "›" of the title is stranded at the start of the second
+   line. One size step down at phone width keeps the row on one line — the same
+   three links, the same order, no separator left on its own. */
+@media (max-width: 480px) {
+  html[dir="ltr"] .wh-crumbs ol {
+    font-size: 12px;
+  }
+}
+
+/* --- hero ----------------------------------------------------------------
+   The ticket's strip is a 220%-wide image cropped to a horizontal window; the
+   offset chooses which candles survive the crop. Mirrored so the window opens
+   on the same side of the frame as the Arabic card. */
+html[dir="ltr"] .hero-ticket-media img {
+  left: auto;
+  right: -82%;
+}
+
+/* ==========================================================================
+   3. FURNITURE
+   ========================================================================== */
+
+/* The shine sweeps across the photograph on hover, entering from the leading
+   edge. In LTR it must enter from the left, so the property being animated is
+   the right one, not the left one — otherwise the `left` transition would
+   never fire. */
+html[dir="ltr"] .image-shine::after {
+  left: auto;
+  right: -80%;
+  transition: right 0.6s ease;
+}
+
+html[dir="ltr"] .image-shine:hover::after {
+  right: 130%;
+}
+
+/* The CTA arrow trails its label. In RTL it nudged -4px (onward = left); in
+   LTR onward is right, so it nudges the other way. */
+html[dir="ltr"] .about-cta-btn:hover .cta-btn-arrow {
+  transform: translateX(4px);
+}
+
+/* The hero panel is the inline-end half. Its scrim is opaque at the seam with
+   the copy and open at the outer edge; `to left` told it which way the seam
+   faced. It faces the other way now. */
+@media (min-width: 1024px) {
+  html[dir="ltr"] .hero-panel::after {
+    background-image: linear-gradient(
+      to right,
+      var(--surface-deep) 0%,
+      color-mix(in srgb, var(--surface-deep) 68%, transparent) 26%,
+      color-mix(in srgb, var(--surface-deep) 36%, transparent) 70%,
+      color-mix(in srgb, var(--surface-deep) 48%, transparent) 100%
+    );
+  }
+}

@@ -1,0 +1,304 @@
+/* ==========================================================================
+   MAWJA — workshop detail · page shell
+   --------------------------------------------------------------------------
+   The two-zone layout both references share: a light page, the main column on
+   the inline-start (right in RTL) at 1fr, and a 380px sidebar on the inline-end
+   anchored by its bottom edge, 24px above the viewport bottom (see
+   workshop-hero.css — the rail is taller than the viewport, so it pins from
+   below, never from above).
+
+   Below 1024 the grid is a single column, so the sidebar lands exactly where
+   the brief wants it — after the hero content, before the program — without a
+   second copy of the markup.
+
+   .wk-slot--hero is display:contents on purpose: its two children (hero copy
+   and sidebar) are placed by this grid directly. That is the only way the
+   sticky column can span every section while each section stays a separate
+   file injected into its own slot.
+
+   The closing band lives here, outside the shell, because it is the one
+   full-bleed deep band on the page and cannot break out of a 1240px grid.
+   ========================================================================== */
+
+.wk-page {
+  background-color: var(--paper-50);
+}
+
+.wk-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 1240px;
+  margin-inline: auto;
+  /* The fixed header floats over the page; the first row starts below it. */
+  padding: 96px 20px 0;
+}
+
+.wk-slot--hero {
+  display: contents;
+}
+
+/* --- sticky zone at ≥1024 ------------------------------------------------ */
+
+@media (min-width: 768px) {
+  .wk-shell {
+    padding: 112px 32px 0;
+  }
+}
+
+@media (min-width: 1024px) {
+  .wk-shell {
+    grid-template-columns: minmax(0, 1fr) 380px;
+    grid-template-rows: repeat(4, auto);
+    column-gap: 56px;
+    align-items: start;
+    padding-top: 120px;
+  }
+
+  .wk-hero-main {
+    grid-column: 1;
+    grid-row: 1;
+    min-inline-size: 0;
+  }
+
+  /* The rail keeps its grid area (rows 1–4) as its containing block for the
+     whole page, so a single sticky unit can travel the full column. The anchor
+     itself (bottom: 24px, align-self: end) lives in workshop-hero.css. */
+  .wk-side {
+    grid-column: 2;
+    grid-row: 1 / -1;
+    min-inline-size: 0;
+  }
+
+  .wk-slot--program {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .wk-slot--outcomes {
+    grid-column: 1;
+    grid-row: 3;
+  }
+
+  .wk-slot--faq {
+    grid-column: 1;
+    grid-row: 4;
+  }
+}
+
+/* ==========================================================================
+   SEPARATOR — a deliberate pause between the FAQ and the closing band.
+   It lives outside the shell but on the same content measure, so it reads
+   as the end of the reading column, not as another section.
+   ========================================================================== */
+
+.wk-sep {
+  max-width: 1240px;
+  margin: 72px auto;
+  padding-inline: 20px;
+}
+
+.wk-sep::before {
+  content: "";
+  display: block;
+  border-block-start: 1px solid var(--edge-cool);
+}
+
+@media (min-width: 768px) {
+  .wk-sep {
+    padding-inline: 32px;
+  }
+}
+
+/* ==========================================================================
+   CLOSING BAND — full-bleed deep, content in an 880px measure
+   ========================================================================== */
+
+.wc-band {
+  --wc-cta-top: var(--action-600);
+  --wc-cta-mid: var(--action-700);
+  --wc-cta-bot: color-mix(in srgb, var(--action-800) 78%, var(--surface-deep));
+  --wc-cta-rim: color-mix(in srgb, var(--action-800) 62%, var(--surface-deep));
+
+  width: 100%;
+  padding: 56px 0 64px;
+  background-color: var(--surface-deep);
+  background-image:
+    radial-gradient(70% 70% at 86% 0%,
+      color-mix(in srgb, var(--action-600) 22%, transparent) 0%,
+      transparent 60%);
+  color: var(--paper-50);
+}
+
+.wc-inner {
+  max-width: 880px;
+  margin-inline: auto;
+  padding-inline: 20px;
+  text-align: center;
+}
+
+.wc-eyebrow {
+  margin: 0 0 10px;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--action-300);
+}
+
+.wc-title {
+  margin: 0 0 10px;
+  font-size: clamp(28px, 4vw, 46px);
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--paper-50);
+}
+
+.wc-lead {
+  margin: 0 auto 24px;
+  max-width: 46ch;
+  font-size: 15px;
+  line-height: 1.9;
+  color: var(--paper-300);
+}
+
+.wc-facts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 0 0 26px;
+  padding: 0;
+  list-style: none;
+}
+
+.wc-fact {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 7px 14px;
+  background-color: color-mix(in srgb, var(--paper-50) 7%, transparent);
+  border: 1px solid color-mix(in srgb, var(--paper-50) 18%, transparent);
+  border-radius: 10px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--paper-300);
+}
+
+.wc-fact svg {
+  flex: none;
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: var(--action-300);
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.wc-fact-value {
+  font-weight: 600;
+  color: var(--paper-50);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+  white-space: nowrap;
+}
+
+.wc-band .wc-cta {
+  display: inline-flex;
+  justify-content: center;
+  min-width: 240px;
+  min-height: 48px;
+  padding: 0 28px;
+  border: 1px solid var(--wc-cta-rim);
+  border-radius: 10px;
+  background-color: var(--wc-cta-bot);
+  background-image: linear-gradient(174deg,
+    var(--wc-cta-top) 0%,
+    var(--wc-cta-mid) 52%,
+    var(--wc-cta-bot) 100%);
+  color: var(--paper-50);
+  font-family: var(--font-ar);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.35;
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--paper-50) 26%, transparent);
+  transition: transform 90ms ease, filter 180ms ease, box-shadow 180ms ease;
+}
+
+.wc-band .wc-cta:hover {
+  border-color: var(--wc-cta-rim);
+  background-color: var(--wc-cta-bot);
+  background-image: linear-gradient(174deg,
+    var(--wc-cta-top) 0%,
+    var(--wc-cta-mid) 52%,
+    var(--wc-cta-bot) 100%);
+  transform: none;
+  filter: brightness(1.06);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--paper-50) 32%, transparent),
+    0 2px 8px -2px color-mix(in srgb, var(--navy-900) 26%, transparent);
+}
+
+.wc-band .wc-cta:active {
+  transform: translateY(1px);
+  filter: brightness(0.97);
+}
+
+.wc-band .wc-cta:focus-visible {
+  outline: 2px solid var(--paper-50);
+  outline-offset: 3px;
+}
+
+.wc-fineprint {
+  margin: 12px 0 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--paper-300);
+}
+
+/* ==========================================================================
+   Copy-link fallback field — created by the page's only script when neither
+   the Clipboard API nor execCommand is available, so the URL can be copied by
+   hand. Hidden until it is needed.
+   ========================================================================== */
+
+.wk-copy-field {
+  flex-basis: 100%;
+  inline-size: 100%;
+  min-block-size: 36px;
+  margin-block-start: 8px;
+  padding: 6px 10px;
+  direction: ltr;
+  text-align: left;
+  font-family: var(--font-en);
+  font-size: 12px;
+  color: var(--text-dark);
+  background-color: var(--paper-100);
+  border: 1px solid var(--edge-cool);
+  border-radius: 8px;
+}
+
+@media (min-width: 768px) {
+  .wc-band {
+    padding: 64px 0 72px;
+  }
+
+  .wc-inner {
+    padding-inline: 32px;
+  }
+}
+
+/* ==========================================================================
+   Reduced motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .wc-band .wc-cta {
+    transition: none;
+  }
+
+  .wc-band .wc-cta:hover,
+  .wc-band .wc-cta:active {
+    transform: none;
+  }
+}

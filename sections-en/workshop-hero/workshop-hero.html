@@ -1,0 +1,196 @@
+<!-- ==========================================================================
+     MAWJA — workshop detail · hero + sidebar rail (ENGLISH)
+     --------------------------------------------------------------------------
+     Two children, two grid cells in the page shell: the hero copy on the
+     inline-start (left in LTR) and the registration rail on the inline-end.
+     Below 1024 the shell is one column, so the rail falls between this copy
+     and the program.
+
+     Only the registration card is sticky. The explore list and the contact
+     card are normal flow below it, so the stuck element is always shorter than
+     the viewport.
+
+     Injected into design/v1/en/, so every asset path carries one `../`.
+     ========================================================================== -->
+
+<!-- ================== HERO COPY ================== -->
+<div class="wk-hero-main">
+
+  <nav class="wh-crumbs" aria-label="Breadcrumb">
+    <ol>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="workshops.html">Workshops</a></li>
+      <li><span class="wh-crumb-current" aria-current="page">Price Action Reading Workshop</span></li>
+    </ol>
+  </nav>
+
+  <h1 class="wh-title">Price Action&nbsp;Reading Workshop</h1>
+
+  <!-- The lead ends with a CSS-only disclosure: the hidden checkbox is the
+       state, the label is the visible link, and the rest of the paragraph is
+       an inline span. No script, no library, and it reads in order when the
+       rest is shown. -->
+  <p class="wh-lead">
+    Four live sessions that build on one another: they start with the candle and
+    reading it in its context, then the zone where the decision stalls, then the
+    basics of gold and US options, and end with a written plan before entry. The
+    workshop is entirely educational: no buy or sell recommendations, and no
+    account management.
+    <input class="wh-more-input" type="checkbox" id="wh-more" />
+    <span class="wh-lead-rest" id="wh-lead-rest">
+      Sessions run live on a platform announced to registrants before the date,
+      and are recorded after each one so participants can return to them. The
+      charts and levels explained are saved, and questions are taken after each
+      topic. The only requirement is that you come with your questions.
+    </span>
+    <label class="wh-more-label" for="wh-more">
+      <span class="wh-more-open">Read more</span>
+      <span class="wh-more-close">Read less</span>
+    </label>
+  </p>
+
+  <ul class="wh-meta" role="list">
+    <li class="wh-meta-item"><bdi class="wh-meta-num">4</bdi> sessions</li>
+    <li class="wh-meta-item"><bdi class="wh-meta-num">12</bdi> hours</li>
+    <li class="wh-meta-item">Beginner level</li>
+  </ul>
+
+  <div class="wh-instructor">
+    <span class="wh-avatar" data-placeholder="instructor-photo" aria-hidden="true">M</span>
+    <div class="wh-instructor-text">
+      <p class="wh-instructor-name">MAWJA team</p>
+      <p class="wh-instructor-note">Trades gold and equity indices — the full bio is added before registration.</p>
+    </div>
+  </div>
+
+</div>
+
+<!-- ================== SIDEBAR RAIL ================== -->
+<aside class="wk-side wh-side" aria-label="Workshop details and registration">
+
+  <div class="wh-card">
+
+    <!-- cover: a real photograph of a dark chart, scrimmed into navy so the
+         white title keeps its contrast over the darkest band of the image -->
+    <div class="wh-cover">
+      <img
+        class="wh-cover-img"
+        src="assets/brand/chart-dark.jpg"
+        alt=""
+        width="1400" height="933"
+        loading="eager" decoding="async">
+      <span class="wh-cover-scrim" aria-hidden="true"></span>
+      <img class="wh-cover-mark" src="assets/logo/refine-c-inverse.svg" alt="" width="30" height="30" loading="eager">
+      <div class="wh-cover-text">
+        <span class="wh-cover-chip">
+          <span class="wh-cover-dot" aria-hidden="true"></span>
+          Live workshop
+        </span>
+        <p class="wh-cover-title">Price Action Reading Workshop</p>
+        <p class="wh-cover-sub">Learn to read the market step by step</p>
+      </div>
+    </div>
+
+    <div class="wh-card-body">
+
+      <div class="wh-price-row">
+        <p class="wh-price">
+          <bdi class="wh-price-num" dir="ltr">1,000</bdi>
+          <svg class="wh-price-sar" viewBox="0 0 1124.14 1256.39" role="img" aria-label="Saudi riyal (SAR)" focusable="false">
+            <path d="M699.62,1113.02h0c-20.06,44.48-33.32,92.75-38.4,143.37l424.51-90.24c20.06-44.47,33.31-92.75,38.4-143.37l-424.51,90.24Z"/>
+            <path d="M1085.73,895.8c20.06-44.47,33.32-92.75,38.4-143.37l-330.68,70.33v-135.2l292.27-62.11c20.06-44.47,33.32-92.75,38.4-143.37l-330.68,70.27V66.13c-50.67,28.45-95.67,66.32-132.25,110.99v403.35l-132.25,28.11V0c-50.67,28.44-95.67,66.32-132.25,110.99v525.69l-295.91,62.88c-20.06,44.47-33.33,92.75-38.42,143.37l334.33-71.05v170.26l-358.3,76.14c-20.06,44.47-33.32,92.75-38.4,143.37l375.04-79.7c30.53-6.35,56.77-24.4,73.83-49.24l68.78-101.97v-.02c7.14-10.55,11.3-23.27,11.3-36.97v-149.98l132.25-28.11v270.4l424.53-90.28Z"/>
+          </svg>
+          <span class="wh-price-unit">SAR</span>
+        </p>
+        <span class="wh-status">
+          <span class="wh-status-dot" aria-hidden="true"></span>
+          Registration open
+        </span>
+      </div>
+
+      <dl class="wh-facts">
+        <div class="wh-fact">
+          <dt class="wh-fact-label">Date</dt>
+          <dd class="wh-fact-value">12 December</dd>
+        </div>
+        <div class="wh-fact">
+          <dt class="wh-fact-label">Time</dt>
+          <dd class="wh-fact-value">8:00 PM Mecca time</dd>
+        </div>
+        <div class="wh-fact">
+          <dt class="wh-fact-label">Seats</dt>
+          <dd class="wh-fact-value">6 seats</dd>
+        </div>
+      </dl>
+
+      <a class="btn-cta wh-cta" href="index.html#booking" data-placeholder="registration-url">Reserve your seat</a>
+      <p class="wh-fineprint">Mecca time · Prices in Saudi riyals</p>
+
+      <div class="wh-share">
+        <button type="button" class="wh-copy" data-copy-link>
+          <svg class="wh-copy-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <rect x="9" y="9" width="12" height="12" rx="2"/>
+            <path d="M5 15V5a2 2 0 0 1 2-2h10"/>
+          </svg>
+          <span class="wh-copy-text">Copy workshop link</span>
+        </button>
+        <a class="wh-all" href="workshops.html">
+          All workshops
+          <svg class="wh-all-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M5 12h14"/>
+            <path d="M13 5l7 7-7 7"/>
+          </svg>
+        </a>
+        <span class="wh-sr" role="status" aria-live="polite"></span>
+      </div>
+
+      <!-- The community action, visible without opening the explore list. An
+           outline button at the control floor (44px), full card width, so it
+           sits under the one filled CTA instead of competing with it. -->
+      <a class="wh-discord" href="index.html#booking" data-placeholder="discord-invite">
+        <svg class="wh-discord-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M4 10a4.5 4.5 0 0 1 4.5-4.5h7A4.5 4.5 0 0 1 20 10v4a4.5 4.5 0 0 1-4.5 4.5H12l-3.5 2.6v-2.6h-.1A4.5 4.5 0 0 1 4 14Z"/>
+          <path d="M9.5 10.4v1.3M14.5 10.4v1.3"/>
+        </svg>
+        <span>Join the Discord community</span>
+      </a>
+
+    </div>
+  </div>
+
+  <!-- explore: a titled list, no frame — normal flow, not sticky -->
+  <nav class="wh-explore" aria-labelledby="wh-explore-title">
+    <h2 class="wh-explore-title" id="wh-explore-title">Explore the workshops</h2>
+    <ul role="list">
+      <li>
+        <a class="wh-explore-link" href="workshop.html" aria-current="page">
+          <span class="wh-explore-dot" aria-hidden="true"></span>
+          Price Action Reading Workshop
+        </a>
+      </li>
+      <li>
+        <a class="wh-explore-link" href="workshops.html">Next course</a>
+      </li>
+      <li>
+        <a class="wh-explore-link" href="index.html#booking" data-placeholder="discord-invite">Discord community</a>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- contact: full rail width, photo in the lower half, normal flow -->
+  <div class="wh-contact">
+    <div class="wh-contact-copy">
+      <h2 class="wh-contact-title">Talk to us today</h2>
+      <p class="wh-contact-line">A question before registering? We answer it before you pay.</p>
+      <a class="wh-contact-cta" href="index.html#booking" data-placeholder="registration-url">Reserve your seat</a>
+    </div>
+    <div class="wh-contact-media" aria-hidden="true">
+      <img
+        src="assets/brand/analysis-desk.jpg"
+        alt=""
+        width="1400" height="803"
+        loading="lazy" decoding="async">
+    </div>
+  </div>
+
+</aside>

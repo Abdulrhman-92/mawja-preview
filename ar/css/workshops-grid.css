@@ -1,0 +1,406 @@
+/* ==========================================================================
+   MAWJA — workshops grid
+   --------------------------------------------------------------------------
+   Band: paper-100 (#F5F8FA). Cards: paper-50 (#FFFFFF) with the one cool
+   hairline (--edge-cool, #E6EDF2), 18px radius, no shadow. The live workshop
+   is the anchor: two columns and two rows at >=1024, full width at 768.
+   Facts and price use tabular numerals so the date, time and amount never
+   reflow between locales.
+   ========================================================================== */
+
+.ws-grid {
+  background-color: var(--paper-100);
+  padding: 64px 24px 44px;
+}
+
+.ws-grid-inner {
+  max-width: 1120px;
+  margin-inline: auto;
+}
+
+.ws-grid-cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+}
+
+/* --- card shell ----------------------------------------------------------- */
+
+.ws-card {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+  overflow: hidden;
+  background-color: var(--paper-50);
+  border: 1px solid var(--edge-cool);
+  border-radius: 18px;
+  transition: transform 180ms ease;
+}
+
+/* The only repeatable gesture. Hover is decoration: the photograph's caption
+   lives in the alt text, and every action is a real link. */
+@media (hover: hover) {
+  .ws-card:hover {
+    transform: translateY(-3px);
+  }
+}
+
+/* --- the live card -------------------------------------------------------- */
+
+.ws-card-media {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background-color: var(--paper-100);
+}
+
+.ws-card-media img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  transition: transform 180ms ease;
+}
+
+@media (hover: hover) {
+  .ws-card--live:hover .ws-card-media img {
+    transform: scale(1.03);
+  }
+}
+
+.ws-status {
+  position: absolute;
+  inset-block-start: 16px;
+  inset-inline-start: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 7px 13px;
+  background-color: var(--paper-50);
+  border: 1px solid var(--edge-cool);
+  border-radius: 999px;
+  color: var(--text-dark);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.ws-status-dot {
+  inline-size: 7px;
+  block-size: 7px;
+  flex: none;
+  border-radius: 50%;
+  background-color: var(--action-600);
+}
+
+.ws-card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 22px;
+  padding: 26px 24px 28px;
+}
+
+.ws-card-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.6;
+  color: var(--text-dark);
+}
+
+.ws-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 24px;
+  margin: 0;
+}
+
+.ws-fact {
+  min-inline-size: 0;
+}
+
+.ws-fact dt {
+  margin: 0 0 4px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--text-muted);
+}
+
+.ws-fact dd {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--text-dark);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+.ws-card-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px 24px;
+  margin-block-start: auto;
+  padding-block-start: 22px;
+  border-block-start: 1px solid var(--edge-cool);
+}
+
+.ws-price {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+}
+
+.ws-price-label {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--text-muted);
+}
+
+.ws-price-value {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--text-dark);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+.ws-sar {
+  inline-size: 18px;
+  block-size: 20px;
+  flex: none;
+  fill: currentColor;
+}
+
+/* --- actions -------------------------------------------------------------- */
+
+.ws-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-block-size: 46px;
+  padding-inline: 24px;
+  border: 1px solid var(--action-600);
+  border-radius: 999px;
+  background-color: var(--action-600);
+  color: var(--paper-50);
+  font-family: var(--font-ar);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-decoration: none;
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease;
+}
+
+.ws-cta:hover {
+  background-color: var(--action-800);
+  border-color: var(--action-800);
+}
+
+.ws-cta:active {
+  transform: translateY(1px);
+}
+
+.ws-cta:focus-visible {
+  outline: 2px solid var(--navy-900);
+  outline-offset: 3px;
+}
+
+.ws-cta--outline {
+  background-color: transparent;
+  color: var(--accent-ink);
+}
+
+.ws-cta--outline:hover {
+  background-color: var(--action-600);
+  border-color: var(--action-600);
+  color: var(--paper-50);
+}
+
+.ws-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  align-self: flex-start;
+  min-block-size: 44px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--accent-ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+.ws-link:hover {
+  color: var(--action-700);
+}
+
+.ws-link:focus-visible {
+  outline: 2px solid var(--navy-900);
+  outline-offset: 3px;
+}
+
+/* --- the two quiet cards -------------------------------------------------- */
+
+.ws-card-body--quiet {
+  gap: 0;
+  padding: 28px 24px 28px;
+}
+
+.ws-kicker {
+  margin: 0 0 10px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--accent-ink);
+}
+
+.ws-card-body--quiet .ws-card-title {
+  margin-block-end: 12px;
+}
+
+.ws-quiet-line {
+  max-inline-size: 34ch;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--text-muted);
+}
+
+.ws-card-body--quiet .ws-link,
+.ws-card-body--quiet .ws-cta {
+  margin-block-start: auto;
+  padding-block-start: 0;
+}
+
+/* --- the honest foot line ------------------------------------------------- */
+
+.ws-grid-note {
+  margin: 22px 0 0;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--text-muted);
+}
+
+/* --- screen-reader-only heading ------------------------------------------- */
+
+.ws-sr-only {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* --- responsive ----------------------------------------------------------- */
+
+@media (min-width: 768px) {
+  .ws-grid {
+    padding: 72px 32px 48px;
+  }
+
+  .ws-grid-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .ws-card--live {
+    grid-column: span 2;
+  }
+
+  .ws-card--live .ws-facts {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .ws-card--live .ws-card-body {
+    padding: 28px 32px 30px;
+  }
+
+  .ws-card-body--quiet {
+    padding: 28px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .ws-grid {
+    padding: 80px 48px 56px;
+  }
+
+  .ws-grid-cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .ws-card--live {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+
+  .ws-card--live .ws-card-body {
+    padding: 30px 32px 32px;
+  }
+
+  .ws-card-body--quiet {
+    padding: 28px 28px 30px;
+  }
+}
+
+/* --- the community card hugs its content ----------------------------------
+   The grid row is tall because the live card spans two rows. The Discord
+   card opts out of stretching: it sits at the top of its cell and closes
+   24px under its own content, so no auto margin opens a void above the CTA.
+   The live and waitlist cards keep their existing behaviour. */
+
+.ws-card--community {
+  align-self: start;
+}
+
+.ws-card--community .ws-card-body {
+  flex: 0 0 auto;
+}
+
+.ws-card--community .ws-card-body--quiet {
+  padding-block-end: 24px;
+}
+
+.ws-card--community .ws-cta {
+  margin-block-start: 22px;
+}
+
+/* --- reduced motion: the lift and the settle are decoration --------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .ws-card,
+  .ws-card-media img,
+  .ws-cta {
+    transition: none;
+  }
+
+  .ws-card:hover,
+  .ws-card--live:hover .ws-card-media img {
+    transform: none;
+  }
+
+  .ws-cta:active {
+    transform: none;
+  }
+}

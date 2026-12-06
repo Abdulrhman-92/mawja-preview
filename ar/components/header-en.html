@@ -1,0 +1,60 @@
+<!-- ==================== HEADER (ENGLISH) ====================
+     The English twin of components/header.html: same structure, same class
+     names, same wordmark — only the copy differs. Asset paths carry one `../`
+     because this fragment is injected into design/v1/en/*.html, so a relative
+     URL resolves against that page, not against this file.
+     ============================================================ -->
+<header id="site-header">
+  <div class="header-inner">
+    <div class="header-logo">
+      <a href="index.html" class="logo-lockup" aria-label="MAWJA — home page">
+        <img class="logo-mark" src="../assets/logo/refine-c.svg" alt="" width="40" height="40"
+             onerror="this.style.display='none'">
+        <span class="logo-words">
+          <span class="logo-word-ar" lang="ar">موجة</span>
+          <span class="logo-word-en" lang="en">MAWJA</span>
+        </span>
+      </a>
+    </div>
+
+    <nav class="header-nav" aria-label="Main menu">
+      <ul class="nav-list">
+        <li class="nav-item"><a href="index.html" class="nav-link" aria-current="page">Home</a></li>
+        <li class="nav-item"><a href="workshops.html" class="nav-link">Workshop</a></li>
+        <li class="nav-item"><a href="index.html#faq" class="nav-link">FAQ</a></li>
+        <li class="nav-item"><a href="index.html#booking" class="nav-link">Contact</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <div class="lang-switch" role="group" aria-label="Site language">
+        <a class="lang-link" data-lang-link="ar" href="../index.html" hreflang="ar" lang="ar">العربية</a>
+        <a class="lang-link" data-lang-link="en" href="index.html" hreflang="en" lang="en">EN</a>
+      </div>
+      <a href="index.html#booking" class="btn-cta" data-placeholder="registration-url">Register for the workshop</a>
+      <button class="hamburger" id="hamburger-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<nav id="mobile-menu" class="mobile-menu" aria-label="Mobile menu" aria-hidden="true">
+  <div class="mobile-menu-inner">
+    <ul>
+      <li class="mobile-nav-item"><a href="index.html" class="mobile-nav-link" aria-current="page">Home</a></li>
+      <li class="mobile-nav-item"><a href="workshops.html" class="mobile-nav-link">Workshop</a></li>
+      <li class="mobile-nav-item"><a href="index.html#faq" class="mobile-nav-link">FAQ</a></li>
+      <li class="mobile-nav-item"><a href="index.html#booking" class="mobile-nav-link">Contact</a></li>
+    </ul>
+    <div class="mobile-footer">
+      <div class="mobile-lang">
+        <div class="lang-switch" role="group" aria-label="Site language">
+          <a class="lang-link" data-lang-link="ar" href="../index.html" hreflang="ar" lang="ar">العربية</a>
+          <a class="lang-link" data-lang-link="en" href="index.html" hreflang="en" lang="en">EN</a>
+        </div>
+      </div>
+      <div class="mobile-cta"><a href="index.html#booking" class="btn-cta" data-placeholder="registration-url">Register for the workshop</a></div>
+    </div>
+  </div>
+</nav>

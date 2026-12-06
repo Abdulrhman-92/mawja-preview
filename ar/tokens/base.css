@@ -1,0 +1,368 @@
+/* ==========================================================================
+   MAWJA — base layer
+   Reset, document defaults, bilingual helpers, typography, focus, utilities.
+   Values come from tokens/theme.css only.
+   ========================================================================== */
+
+/* --- reset ---------------------------------------------------------------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  font-size: var(--fs-root);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  min-block-size: 100svh;
+  background-color: var(--surface);
+  color: var(--text);
+  font-family: var(--font-en);
+  font-size: var(--fs-body);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-en-body);
+}
+
+img,
+svg,
+video,
+canvas {
+  display: block;
+  max-inline-size: 100%;
+}
+
+svg {
+  block-size: auto;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+}
+
+hr {
+  border: 0;
+  border-block-start: var(--hairline) solid var(--edge);
+  margin-block: var(--block-gap);
+}
+
+a {
+  color: var(--link);
+  text-decoration-skip-ink: auto;
+}
+
+/* --- script switching ----------------------------------------------------- */
+/* Arabic is the default document. The family is set once, on the root, and
+   every nested [lang="en"] island opts back out of it. */
+
+html[lang="ar"] {
+  font-family: var(--font-ar);
+}
+
+html[lang="ar"] body {
+  font-family: var(--font-ar);
+  line-height: var(--lh-ar-body);
+}
+
+/* Islands of the other language, in either direction. */
+[lang="ar"] {
+  font-family: var(--font-ar);
+}
+
+[lang="en"] {
+  font-family: var(--font-en);
+}
+
+/* :where() keeps zero specificity, so an English line inside an Arabic page
+   gets Latin leading without ever overriding a class that owns its own
+   leading (specimens, display type). */
+:where([lang="en"]) {
+  line-height: var(--lh-en-body);
+}
+
+/* The prototype switches language by flipping the root lang attribute.
+   These two rules are the entire switch. */
+
+html[lang="ar"] .t-en {
+  display: none;
+}
+
+html[lang="en"] .t-ar {
+  display: none;
+}
+
+/* --- type scale ----------------------------------------------------------- */
+/* Leading is chosen per script with :lang(), so an English sample inside an
+   Arabic page keeps Latin leading instead of inheriting the Arabic 1.85. */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: var(--fw-semibold);
+  color: var(--text);
+}
+
+h1,
+.t-h1 {
+  font-size: var(--fs-h1);
+  line-height: var(--lh-en-h1);
+  letter-spacing: var(--track-display);
+}
+
+h1:lang(ar),
+.t-h1:lang(ar) {
+  line-height: var(--lh-ar-h1);
+  letter-spacing: var(--track-arabic);
+}
+
+h2,
+.t-h2 {
+  font-size: var(--fs-h2);
+  line-height: var(--lh-en-h2);
+}
+
+h2:lang(ar),
+.t-h2:lang(ar) {
+  line-height: var(--lh-ar-h2);
+}
+
+h3,
+.t-h3 {
+  font-size: var(--fs-h3);
+  line-height: var(--lh-en-h3);
+}
+
+h3:lang(ar),
+.t-h3:lang(ar) {
+  line-height: var(--lh-ar-h3);
+}
+
+h4,
+h5,
+h6 {
+  font-size: var(--fs-body);
+  line-height: var(--lh-ui);
+}
+
+.display {
+  font-size: var(--fs-display);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-en-display);
+  letter-spacing: var(--track-display);
+}
+
+.display:lang(ar) {
+  line-height: var(--lh-ar-display);
+  letter-spacing: var(--track-arabic);
+}
+
+small {
+  font-size: var(--fs-small);
+}
+
+b,
+strong {
+  font-weight: var(--fw-semibold);
+}
+
+ul,
+ol {
+  padding-inline-start: var(--sp-5);
+}
+
+/* --- eyebrow -------------------------------------------------------------- */
+/* Latin carries a label with uppercase + wide tracking. Arabic has no case,
+   so tracking is useless there: the Arabic eyebrow trades it for a step up in
+   size (12 -> 15) plus a 2px sky rule on the leading edge. That is a
+   substitute, not a reset. */
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+  font-size: var(--fs-micro);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-ui);
+  letter-spacing: var(--track-eyebrow);
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.eyebrow:lang(ar) {
+  font-size: var(--fs-eyebrow-ar);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--track-arabic);
+  text-transform: none;
+  padding-inline-start: var(--sp-2);
+  border-inline-start: var(--ring-width) solid var(--action-700);
+}
+
+/* --- numerals ------------------------------------------------------------- */
+/* Prices, dates, durations and seat counts must not reflow between AR and EN. */
+
+.num {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+/* --- icons ---------------------------------------------------------------- *
+ * One family, drawn on a 24 grid at 1.75 stroke, no fills, currentColor only.
+ * Source files live in design/v1/assets/icons/ (8 glyphs + the SAR symbol).
+ * They are pasted into Spectra's Icon block as custom SVG for the WordPress
+ * build, so no icon font and no external icon dependency exists. Paths are
+ * geometric and deliberately simple enough to survive that copy step; the set
+ * is ISC-compatible geometry drawn for this project, not a licensed pack.
+ * -------------------------------------------------------------------------- */
+
+.icon {
+  display: inline-block;
+  flex: none;
+  inline-size: var(--icon);
+  block-size: var(--icon);
+  vertical-align: -0.125em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.icon--sm {
+  inline-size: var(--icon-sm);
+  block-size: var(--icon-sm);
+}
+
+.icon--lg {
+  inline-size: var(--icon-lg);
+  block-size: var(--icon-lg);
+}
+
+/* The directional glyph points along the RTL reading line. In an LTR island
+   it mirrors, so the arrow always points at what comes next. */
+html[lang="en"] .icon--arrow-inline {
+  transform: scaleX(-1);
+}
+
+/* --- focus ---------------------------------------------------------------- */
+/* Navy on paper and navy on the sky fill (3.55:1) — never sky on sky. */
+
+:focus-visible {
+  outline: var(--ring-width) solid var(--focus-ring);
+  outline-offset: var(--offset-3);
+}
+
+/* --- skip link ------------------------------------------------------------ */
+/* OWNERSHIP EXCEPTION (approved, Phase 8 review): the skip link is base
+   document chrome, not a control, so its one rule belongs here instead of
+   controls.css. Hidden until it has keyboard focus, then it becomes a real
+   44px target above the sticky header. z-index is a stacking order, not a
+   design value; no z scale exists, and it must clear the header's 20. */
+
+.skip-link {
+  position: fixed;
+  inset-block-start: var(--sp-3);
+  inset-inline-start: var(--sp-3);
+  z-index: 30;
+
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--control-h);
+  padding-block: var(--sp-2);
+  padding-inline: var(--sp-5);
+
+  background-color: var(--surface-deep);
+  color: var(--text-inverse);
+  font-size: var(--fs-small);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-ui);
+  text-decoration: none;
+  white-space: nowrap;
+
+  border: var(--hairline) solid var(--rim-inverse);
+  border-radius: var(--r-control);
+
+  transform: translateY(calc(-100% - var(--sp-7)));
+  transition: transform var(--dur-edge) var(--ease-out);
+}
+
+.skip-link:focus-visible {
+  transform: none;
+  outline-color: var(--text-inverse);
+}
+
+/* --- selection ------------------------------------------------------------ */
+
+::selection {
+  background-color: var(--selection-bg);
+  color: var(--selection-ink);
+}
+
+/* --- layout primitives ---------------------------------------------------- */
+
+.container {
+  inline-size: 100%;
+  max-inline-size: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.section {
+  padding-block: var(--section-y);
+}
+
+@media (min-width: 768px) {
+  .container {
+    padding-inline: var(--gutter-md);
+  }
+
+  .section {
+    padding-block: var(--section-y-md);
+  }
+}
+
+@media (min-width: 1024px) {
+  .container {
+    padding-inline: var(--gutter-lg);
+  }
+
+  .section {
+    padding-block: var(--section-y-lg);
+  }
+}
+
+.stack > * + * {
+  margin-block-start: var(--block-gap);
+}
+
+.grid {
+  display: grid;
+  gap: var(--grid-gap);
+}
+
+/* --- motion --------------------------------------------------------------- */
+/* Motion has a budget, not a ban: the four behaviours live in
+   components/motion.css. These two durations are the control-level ones; both
+   go to zero when the reader asks for less. */
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-press: 0ms;
+    --dur-edge: 0ms;
+  }
+}

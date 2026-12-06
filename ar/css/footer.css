@@ -1,0 +1,206 @@
+/* ===================== FOOTER =====================
+   One full-bleed band (--surface-deep) holding two separate rounded objects:
+   Panel A — the four columns, 20px radius; Panel B — the legal strip, 14px
+   radius and one step darker. A 14px gap of bare band runs between them so
+   they read as two objects, not one box.
+
+   Measured against the band (#071A2B):
+     Panel A  rgba(255,255,255,.075)  → 1.22:1  (the lightest "touch lighter")
+     Panel B  rgba(255,255,255,.045)  → 1.12:1  (one step down, same family)
+   Link ink is white at 60%: 6.17:1 on Panel A, 6.51:1 on Panel B. */
+.footer-outer-wrapper {
+  background: var(--surface-deep);
+  padding: 56px 48px 24px;
+}
+.footer-wrapper {
+  max-width: 1120px;
+  margin-inline: auto;
+}
+
+/* --- Panel A ------------------------------------------------------------
+   Nothing here sets a height: the panel is exactly the tallest column + its
+   40px padding, and the columns sit on one row aligned to their tops. */
+.footer-panel {
+  background: rgba(255,255,255,0.075);
+  border: 1px solid rgba(255,255,255,0.10);
+  border-radius: 20px;
+  padding: 40px;
+  min-block-size: 0;
+}
+
+.footer-body {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1.15fr 1fr;
+  gap: 40px;
+  align-items: start;
+  align-content: start;
+}
+
+/* --- logo lockup (inverse) ----------------------------------------------
+   Same geometry as the header lockup: 44px mark, two-line wordmark, one
+   44px box, mark on the inline-start. Colours invert for the deep surface. */
+.footer-lockup {
+  display: inline-flex; align-items: center; gap: 10px;
+  block-size: 44px; margin-block-end: 16px;
+  color: var(--white); text-decoration: none;
+  transition: opacity 180ms var(--ease-hover, ease);
+}
+.footer-logo { flex: none; inline-size: 44px; block-size: 44px; object-fit: contain; display: block; }
+.footer-words {
+  display: flex; flex-direction: column; align-items: flex-start;
+  text-align: start;
+  transform: translateY(0.5px); /* optical centring: the ج descender */
+}
+.footer-word-ar {
+  font-family: var(--font-ar);
+  font-size: 20px; font-weight: 600; line-height: 1.2;
+  color: var(--white); white-space: nowrap;
+}
+.footer-word-en {
+  font-family: var(--font-en);
+  font-size: 10px; font-weight: 600; line-height: 1.2;
+  letter-spacing: .18em; text-transform: uppercase;
+  color: rgba(255,255,255,0.55); white-space: nowrap;
+}
+.footer-lockup:hover { opacity: 0.9; }
+
+.footer-description {
+  font-size: 14px;
+  color: rgba(255,255,255,0.60);
+  line-height: 1.85;
+  max-width: 42ch;
+}
+
+/* --- column titles ------------------------------------------------------ */
+.footer-col-title {
+  font-size: 15px; font-weight: 700;
+  color: var(--white);
+  line-height: 1.4;
+  margin-block-end: 12px;
+}
+
+/* --- quick links --------------------------------------------------------
+   Each row is a 44px target; the rows themselves are the rhythm, so the list
+   needs no extra gap. Hover is decoration: white + underline, 180ms. */
+.footer-links ul { display: flex; flex-direction: column; }
+.footer-links ul li a {
+  display: flex; align-items: center;
+  min-block-size: 44px;
+  font-size: 14px;
+  color: rgba(255,255,255,0.60);
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  transition: color 180ms var(--ease-hover, ease);
+}
+.footer-links ul li a:hover { color: var(--white); text-decoration: underline; }
+
+/* --- contact + social rows ---------------------------------------------- */
+.contact-list,
+.social-list { display: flex; flex-direction: column; }
+.contact-list li a,
+.social-list li a {
+  display: flex; align-items: center; gap: 10px;
+  min-block-size: 44px;
+  font-size: 14px;
+  color: rgba(255,255,255,0.60);
+  transition: color 180ms var(--ease-hover, ease);
+}
+.footer-icon {
+  inline-size: 32px; block-size: 32px; border-radius: 10px;
+  background: rgba(255,255,255,0.08);
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 14px; flex: none;
+  color: rgba(255,255,255,0.72);
+  transition: background 180ms var(--ease-hover, ease), color 180ms var(--ease-hover, ease);
+}
+.contact-list li a:hover,
+.social-list li a:hover { color: var(--white); }
+.contact-list li a:hover .footer-link-text,
+.social-list li a:hover .footer-link-text { text-decoration: underline; text-underline-offset: 3px; }
+.contact-list li a:hover .footer-icon,
+.social-list li a:hover .footer-icon {
+  background: rgba(255,255,255,0.14);
+  color: var(--white);
+}
+
+/* --- Panel B: legal strip ----------------------------------------------- */
+.footer-legal-bar {
+  margin-block-start: 14px;
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 4px 16px;
+  padding: 18px 24px;
+  background: rgba(255,255,255,0.045);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 14px;
+}
+.footer-copyright {
+  font-size: 13px;
+  line-height: 1.6;
+  color: rgba(255,255,255,0.60);
+}
+.footer-legal { display: flex; align-items: center; flex-wrap: wrap; gap: 0 10px; }
+.footer-legal a {
+  display: inline-flex; align-items: center;
+  min-block-size: 44px;
+  font-size: 13px;
+  color: rgba(255,255,255,0.60);
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  transition: color 180ms var(--ease-hover, ease);
+}
+.footer-legal a:hover { color: var(--white); text-decoration: underline; }
+.footer-legal-sep {
+  font-size: 13px;
+  color: rgba(255,255,255,0.30);
+  -webkit-user-select: none; user-select: none;
+}
+
+/* --- focus --------------------------------------------------------------
+   Navy would vanish on this surface; the light ring is the same one the hero
+   uses on its deep band. 2px, 3px offset, visible on both panels. */
+.footer-wrapper a:focus-visible {
+  outline: 2px solid var(--paper-50);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* --- responsive ---------------------------------------------------------- */
+/* 4 columns hold down to 1024; below it they pair into a 2×2 so no column is
+   left hanging under a short one. */
+@media (max-width: 1180px) and (min-width: 1024px) {
+  .footer-body { grid-template-columns: 1.25fr 1fr 1.4fr 1fr; }
+  .contact-list li a,
+  .social-list li a { font-size: 13px; }
+}
+
+@media (max-width: 1023px) {
+  .footer-outer-wrapper { padding: 48px 32px 24px; }
+  .footer-panel { padding: 32px; }
+  .footer-body { grid-template-columns: 1fr 1fr; gap: 32px 36px; }
+}
+
+@media (max-width: 640px) {
+  .footer-outer-wrapper { padding: 40px 20px 20px; }
+  .footer-panel { padding: 28px 24px; border-radius: 18px; }
+  .footer-body { grid-template-columns: 1fr; gap: 24px; }
+  .footer-col-title { margin-block-end: 4px; }
+  .footer-legal-bar { flex-direction: column; align-items: flex-start; padding: 14px 18px; }
+  .footer-legal-bar .footer-legal { order: -1; }
+}
+
+@media (max-width: 400px) {
+  .footer-outer-wrapper { padding-inline: 16px; }
+  .footer-panel { padding: 24px 20px; }
+  .footer-description { font-size: 13px; }
+}
+
+/* Hover is decoration, never information: reduced motion removes the ramp,
+   not the state — white and the underline still land, instantly. */
+@media (prefers-reduced-motion: reduce) {
+  .footer-lockup,
+  .footer-links ul li a,
+  .contact-list li a,
+  .social-list li a,
+  .footer-icon,
+  .footer-legal a { transition-duration: 0ms; }
+}

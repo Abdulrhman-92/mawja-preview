@@ -1,0 +1,154 @@
+/* ==========================================================================
+   identity.css — MAWJA identity layer over the profile-clinic base
+   --------------------------------------------------------------------------
+   Loaded LAST in <head>, after the 14 section files. It touches colour,
+   decoration and type only: no layout, no spacing, no section, no JS.
+
+   MAPPING TABLE — legacy name              MAWJA token          value
+   --------------------------------------------------------------------------
+   --bg-base       page base            →  --paper-50           #FFFFFF
+   --bg-warm       alternate band       →  --paper-100          #F5F8FA
+   --gold-primary  clinic gold          →  --action-600         #0E7CA8
+   --gold-dark     dark gold            →  --action-800         #0A5F84
+   --gold-light    pale gold            →  --action-100         #D6ECF7
+   --white         #FFFFFF               →  --paper-50           #FFFFFF
+   --text-dark     #2D2D2D  charcoal     →  --paper-900          #0B1B28
+   --text-muted    #7A7A7A  grey         →  --paper-700          #5A6F80
+   --section-dark  #1C1C1C  near-black   →  --surface-deep       #071A2B
+
+   THE WARM RAMP IS RETIRED. The owner rejected the cream room three times, so
+   the page is white, the alternate band is paper-100, and the third step is
+   paper-200. --surface-warm / --surface-warm-2 survive only as names: the two
+   files outside this pass (doctors.css, why-us.css) still read them, and they
+   now resolve to the cool ramp so no cream survives anywhere on the page.
+
+   LITERAL REMAP — hand-written values rebuilt in css/*.css
+   --------------------------------------------------------------------------
+   card on white      →  #F5F8FA   paper-100
+   card on paper-100  →  #FFFFFF   paper-50
+   open / hover row   →  #EDF3F7   paper-200
+   #f5f5f5  grey image mat              →  #EDF3F7   paper-200
+   #fafafa  grey meta chip              →  #F5F8FA   paper-100
+   #EDE8E0  warm chip (faq icon)        →  #E1EAF1   navy-100
+   #F5A623  amber rating stars          →  #0E7CA8   action-600
+   #F5C76E  clinic-gold icon            →  #9BD7EF   action-200
+   #3D2500  brown gradient opens        →  #0E2C46   navy-800
+   #2A1800  brown gradient mid          →  #0A1F33   navy-900
+   #1C1C1C  near-black gradient closes  →  #071A2B   surface-deep
+   rgb(99,59,44) / rgb(72,30,11) browns →  #0B1B28   paper-900
+   rgb(152,106,62) gold accent          →  #0A5F84   action-800
+   rgb(205,95,55)  terracotta CTA       →  #0E7CA8   action-600
+   rgb(105,97,93)  warm grey text       →  #5A6F80   paper-700
+   rgb(254,223,212) pink glow            →  #D6ECF7   action-100
+   rgba(0,0,0,a) · rgba(28,28,28,a)     →  rgba(10,31,51,a)  navy-tinted
+   #25D366 · #FFFC00 · #010101 · Instagram stops are platform marks, not
+   brand: they live on in --brand-* below so no section file restates them.
+
+   WHAT THIS FILE OWNS
+   --------------------------------------------------------------------------
+   1. the palette + the legacy remap above (the prototype's token source;
+      main.css keeps the same numbers as its own fallback)
+   2. the type stack — IBM Plex Sans Arabic, then IBM Plex Sans
+   3. the shadow budget: one navy glow for every primary action, one object
+      shadow for the roundel. No gold and no pure black survives in a shadow.
+   ========================================================================== */
+
+:root {
+  /* --- palette (mirrors tokens/theme.css; this prototype loads no tokens) */
+  --navy-800: #0e2c46;
+  --navy-900: #0a1f33;
+
+  --action-100: #d6ecf7;
+  --action-200: #9bd7ef;
+  --action-300: #62bfe3;
+  --action-600: #0e7ca8;
+  --action-700: #0b6d96;
+  --action-800: #0a5f84;
+
+  --paper-50: #ffffff;
+  --paper-100: #f5f8fa;
+  --paper-200: #edf3f7;
+  --paper-300: #dce5ec;
+  --paper-600: #6b8699;
+  --paper-700: #5a6f80;
+  --paper-900: #0b1b28;
+
+  /* --- retired warm names, kept for the two files outside this pass; both
+     now point at the cool ramp so nothing renders cream */
+  --surface-warm: var(--paper-100);
+  --surface-warm-2: var(--paper-200);
+  --surface-warm-ink: var(--paper-900);
+  --surface-deep: #071a2b;
+
+  /* --- legacy remap: the eight names the 14 section files still read */
+  --bg-base: var(--paper-50);
+  --bg-warm: var(--paper-100);
+  --gold-primary: var(--action-600);
+  --gold-dark: var(--action-800);
+  --gold-light: var(--action-100);
+  --white: var(--paper-50);
+  --text-dark: var(--paper-900);
+  --text-muted: var(--paper-700);
+  --section-dark: var(--surface-deep);
+
+  /* --- accent ink: the remapped gold when it is TEXT, not a fill.
+     action-600 is 4.70:1 on white but only 4.41:1 on paper-100 and 4.20:1 on
+     paper-200, so accent text steps one ramp stop down on light and two up on
+     navy. action-800 clears AA on all three bands. */
+  --accent-ink: var(--action-800);      /* 7.04:1 on white, 6.60 on paper-100 */
+  --accent-ink-deep: var(--action-300); /* 8.5:1 on surface-deep */
+
+  /* --- type */
+  --font-ar: "IBM Plex Sans Arabic", "IBM Plex Sans", sans-serif;
+  --font-en: "IBM Plex Sans", sans-serif;
+
+  /* --- shadow budget: navy-tinted only, no gold, no pure black */
+  --shadow-float: 0 4px 16px rgba(10, 31, 51, 0.2);
+  --glow-cta: 0 4px 18px rgba(10, 31, 51, 0.16);
+  --glow-cta-hover: 0 6px 22px rgba(10, 31, 51, 0.2);
+  --shadow-object: 0 4px 16px rgba(10, 31, 51, 0.18);
+
+  /* --- platform colours: third-party marks, deliberately not MAWJA */
+  --brand-whatsapp: #25d366;
+  --brand-snapchat: #fffc00;
+  --brand-tiktok: #010101;
+  --brand-ig-1: #f09433;
+  --brand-ig-2: #e6683c;
+  --brand-ig-3: #dc2743;
+  --brand-ig-4: #cc2366;
+  --brand-ig-5: #bc1888;
+}
+
+/* --- type: one stack everywhere. Font Awesome keeps its own family. */
+body {
+  font-family: var(--font-ar);
+  background: var(--bg-base);
+  color: var(--text-dark);
+}
+
+/* ==========================================================================
+   SHADOW & EDGE NORMALISATION
+   Every gold or black shadow in the base was rebuilt navy in place (see the
+   literal remap above); these selectors are the ones whose shadow the glow
+   budget owns, so no section file restates a value. The badge tints, doctor
+   rings, sparkle and footer radials are sky-only inside css/*.css.
+   ========================================================================== */
+
+.badge-center-logo {
+  box-shadow: var(--shadow-object);
+}
+
+/* CTA glow — one navy glow, rest and hover, for every primary action. */
+.btn-cta,
+.about-cta-btn,
+.doc-book-btn {
+  box-shadow: var(--glow-cta);
+}
+
+.btn-cta:hover,
+.about-cta-btn:hover,
+.btn-primary:hover,
+.cta-btn-primary:hover,
+.doc-book-btn:hover {
+  box-shadow: var(--glow-cta-hover);
+}

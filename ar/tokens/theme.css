@@ -1,0 +1,288 @@
+/* ==========================================================================
+   MAWJA — design tokens · single source of truth
+   --------------------------------------------------------------------------
+   This is the ONLY file in the project allowed to contain a colour literal,
+   a font name, a radius, a duration or a shadow. Everything else references
+   these custom properties. No selectors, no rules — declarations only.
+
+   Sources: docs/references/global-insights.md §4 (measured system) and §5
+   (approved CTA). Ramps were generated from the approved anchors; every step
+   is monotonic in luminance and was measured with the WCAG 2.x formula.
+
+   BANNED VALUE, kept only so the rule is checkable and the swatch exists:
+   --action-500 (#1E9BD7) reaches 3.12:1 against white. It may never be used
+   as a fill behind white text, at any size, in any state. The gradient
+   ceiling is --action-600 (4.70:1). action-500 is allowed only as a 1px
+   machined edge (--cta-rim-light) where it carries no text.
+
+   RADII: exactly two. --r-control for anything you touch, --r-object for
+   anything that sits on the page as a document (ticket, crop, table frame).
+   The single exception is documented where it is used: one 50% avatar.
+   ========================================================================== */
+
+:root {
+  /* ---------------------------------------------------------------------
+     Colour primitives — navy (structure, ink, deep surfaces)
+     --------------------------------------------------------------------- */
+  --navy-50: #f1f6fa;
+  --navy-100: #e1eaf1;
+  --navy-200: #c5d6e4;
+  --navy-300: #9fb8cc;
+  --navy-400: #7797b3;
+  --navy-500: #557a99;
+  --navy-600: #2b4d6b;
+  --navy-700: #15354f;
+  --navy-800: #0e2c46;
+  --navy-900: #0a1f33;
+  --navy-950: #061524;
+
+  /* ---------------------------------------------------------------------
+     Colour primitives — action (sky, the only colour that means "do this")
+     --------------------------------------------------------------------- */
+  --action-50: #e7f5fc;
+  --action-100: #c9e9f7;
+  --action-200: #9bd7ef;
+  --action-300: #62bfe3;
+  --action-400: #2fa6d4;
+  --action-500: #1e9bd7; /* 3.12:1 on white — never a fill behind text */
+  --action-600: #0e7ca8; /* 4.70:1 on white — gradient ceiling */
+  --action-700: #0b6d96;
+  --action-800: #0a5f84;
+  --action-900: #084f6c;
+  --action-950: #063e55;
+
+  /* ---------------------------------------------------------------------
+     Colour primitives — paper (page, cards, rules)
+     --------------------------------------------------------------------- */
+  --paper-50: #ffffff;
+  --paper-100: #f5f8fa;
+  --paper-200: #edf3f7;
+  --paper-300: #dce5ec;
+  --paper-400: #c4d3de;
+  --paper-500: #a8bccb;
+  --paper-600: #6b8699;
+  --paper-700: #5a6f80;
+  --paper-800: #33495a;
+  --paper-900: #0b1b28;
+
+  /* ---------------------------------------------------------------------
+     Functional colours — each pair is measured against its own tint.
+     Edge must stay >= 3:1 so a badge has an edge, not a haze.
+     --------------------------------------------------------------------- */
+  --open-tint: #e7f4ec;
+  --open-edge: #2f7d4f; /* 4.45:1 on its tint */
+  --open-ink: #1d5c3c; /* 7.00:1 on its tint */
+
+  --closed-tint: #faf0de;
+  --closed-edge: #a96a14; /* 3.91:1 on its tint */
+  --closed-ink: #6f4409; /* 7.41:1 on its tint */
+
+  --alert-tint: #fcebea;
+  --alert-edge: #a32b24; /* 6.22:1 on its tint */
+  --alert-ink: #7a1c17; /* 9.08:1 on its tint */
+
+  /* ---------------------------------------------------------------------
+     Semantic surfaces, ink and edges
+     --------------------------------------------------------------------- */
+  --text: var(--paper-900); /* 17.48:1 on paper-50 */
+  --text-muted: var(--paper-700); /* 5.22:1 on paper-50, 4.90 on paper-100 */
+  --text-inverse: var(--paper-50);
+  --text-inverse-muted: var(--paper-400); /* 10.92:1 on navy-900 */
+
+  --surface: var(--paper-50);
+  --surface-alt: var(--paper-100);
+  --surface-sunken: var(--paper-200);
+
+  /* ---------------------------------------------------------------------
+     Warm surfaces — the second room.
+     The cold ramp above is structure, not the whole page. Warm paper is what
+     stops every band reading as the same grey room: it is the difference
+     between a wireframe and a place someone works in.
+
+     RULE, not a suggestion: warm and cold surfaces alternate down the page.
+     Never two consecutive sections on the same surface. --surface-warm and
+     --surface-warm-2 step against --surface and --surface-alt; a warm band
+     takes --surface-warm-ink (10.98:1 on --surface-warm, 9.87:1 on
+     --surface-warm-2), never --text. The one deep band is --surface-deep
+     (white 17.62:1, --text-inverse-muted 11.51:1).
+     --------------------------------------------------------------------- */
+  --surface-warm: #f4efe7;
+  --surface-warm-2: #ebe3d6;
+  --surface-warm-ink: #3b3227;
+  --surface-deep: #071a2b;
+
+  --edge: var(--paper-300);
+  --edge-strong: var(--paper-600); /* 3.82:1 on white — visible outline */
+  --edge-field: var(--paper-500); /* 1.96:1 on white — deliberately under the
+                                     3:1 non-text floor: the label above and
+                                     the focus halo carry the affordance, and
+                                     the owner asked for this softer edge */
+  --edge-field-hover: var(--paper-600); /* 3.82:1 — the edge firms up */
+  --edge-field-focus: var(--action-600); /* 4.70:1 — 2px, replaces the ring */
+
+  --soon-tint: var(--paper-200);
+  --soon-edge: var(--paper-600); /* 3.41:1 on its tint */
+  --soon-ink: var(--paper-800); /* 8.37:1 on its tint */
+
+  --link: var(--action-700); /* 5.77:1 on white, 5.41:1 on paper-100 */
+  --link-hover: var(--action-900);
+  --link-rule: rgba(11, 109, 150, 0.35); /* the underline at 35% of the link */
+
+  --selection-bg: var(--action-200);
+  --selection-ink: var(--navy-950);
+
+  --focus-ring: var(--navy-900); /* 3.55:1 on action-600, 16.71:1 on paper */
+
+  /* ---------------------------------------------------------------------
+     CTA — approved spec §5. 174deg, three stops, mid at 52%.
+     Bottom stop deepened to action-900: at 1x device scale the action-800
+     bottom sat too close to the mid and the falloff read flat. White on
+     action-900 measures 8.95:1, so the deepest stop is also the safest.
+     Hover does not lighten the fill (no headroom): it sharpens the rim and
+     catches light on the top edge. Press flips the gradient concave by
+     swapping the stop order — instant, no interpolation. The press keeps
+     800 / 700 / 600, so its top stays darker than its bottom and the light
+     pools low, which is the concavity read.
+     --------------------------------------------------------------------- */
+  --cta-angle: 174deg;
+  --cta-mid-stop: 52%;
+  --cta-top: var(--action-600); /* 4.70:1 on white */
+  --cta-mid: var(--action-700);
+  --cta-bot: var(--action-900); /* 8.95:1 on white — deepened falloff */
+  --cta-press-top: var(--action-800);
+  --cta-press-mid: var(--action-700);
+  --cta-press-bot: var(--action-600);
+  --cta-rim: var(--action-950); /* bottom stop is 900: rim sits one step
+                                   below it, 1.28:1 at the bottom edge —
+                                   the same cut the old 800/900 pair had */
+  --cta-rim-hover: var(--navy-950); /* no darker action stop exists, so the
+                                       hover rim sharpens into near-black:
+                                       2.06:1 against the same fill */
+  --cta-rim-light: var(--action-500); /* 1px edge only — never behind text */
+  --rim-inverse: rgba(255, 255, 255, 0.38);
+  --rim-inverse-muted: rgba(255, 255, 255, 0.14); /* disabled rim on navy */
+
+  /* ---------------------------------------------------------------------
+     Shadows — budget: two box-shadow declarations in the whole system. One
+     on .btn (rest/press slots), one on the focused field (the approved state
+     halo). No container shadow token exists, and none may be added.
+     --------------------------------------------------------------------- */
+  --shadow-inset-top: inset 0 1px 0 rgba(255, 255, 255, 0.26);
+  --shadow-inset-bottom: inset 0 -1px 0 rgba(4, 32, 48, 0.3);
+  --shadow-inset-press: inset 0 2px 3px rgba(4, 32, 48, 0.38);
+  --shadow-none: 0 0 0 rgba(0, 0, 0, 0);
+  /* The single approved state-shadow exception: the field focus halo. It is
+     a state on one control, not a container, and it never exists at rest. */
+  --shadow-field-halo: 0 0 0 4px rgba(30, 155, 215, 0.14);
+
+  /* ---------------------------------------------------------------------
+     Type — IBM Plex Sans Arabic + IBM Plex Sans, weights 400 / 500 / 600 only
+     --------------------------------------------------------------------- */
+  --font-ar: "IBM Plex Sans Arabic", "Segoe UI", system-ui, sans-serif;
+  --font-en: "IBM Plex Sans", system-ui, -apple-system, "Helvetica Neue", sans-serif;
+
+  --fw-regular: 400; /* body — never 300, never 600 */
+  --fw-medium: 500;
+  --fw-semibold: 600;
+
+  --fs-root: 16px;
+  --fs-micro: 12px;
+  --fs-small: 14px;
+  --fs-eyebrow-ar: 15px; /* Arabic has no uppercase, so it needs presence */
+  --fs-body: 17px;
+  --fs-h3: 20px;
+  --fs-h2: 26px;
+  --fs-h1: 34px;
+  --fs-display: 44px;
+
+  /* Latin leading */
+  --lh-en-body: 1.6;
+  --lh-en-h3: 1.4;
+  --lh-en-h2: 1.3;
+  --lh-en-h1: 1.25;
+  --lh-en-display: 1.15;
+
+  /* Arabic leading — the measured floor, never below 1.45 on headings */
+  --lh-ar-body: 1.85;
+  --lh-ar-h3: 1.7;
+  --lh-ar-h2: 1.55;
+  --lh-ar-h1: 1.5;
+  --lh-ar-display: 1.45;
+
+  --lh-ui: 1.35; /* buttons, labels, badges */
+
+  /* Tracking — Latin only device, with an Arabic substitute */
+  --track-display: -0.01em; /* Latin display optical close-up */
+  --track-eyebrow: 0.08em; /* paired with uppercase, Latin only */
+  --track-arabic: 0.01em; /* Arabic: no uppercase, never negative tracking */
+
+  /* ---------------------------------------------------------------------
+     Layout
+     --------------------------------------------------------------------- */
+  --container: 1120px;
+
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-7: 32px;
+  --sp-8: 40px;
+  --sp-9: 48px;
+  --sp-10: 56px;
+  --sp-11: 96px;
+
+  --gutter: var(--sp-5);
+  --gutter-md: var(--sp-7);
+  --gutter-lg: var(--sp-9);
+
+  --section-y: var(--sp-8);
+  --section-y-md: var(--sp-10);
+  --section-y-lg: var(--sp-11);
+
+  --block-gap: var(--sp-8);
+  --grid-gap: var(--sp-6);
+
+  /* ---------------------------------------------------------------------
+     Shape, stroke, motion
+     --------------------------------------------------------------------- */
+  --r-control: 8px;
+  --r-object: 2px;
+
+  --hairline: 1px;
+  --stroke-field: 1.5px;
+  --ring-width: 2px; /* also the single 2px rule weight */
+  --offset-3: 3px; /* focus ring offset and underline offset */
+
+  /* Icons: one family, 24 grid, stroke 1.75, currentColor. */
+  --icon-sm: 16px;
+  --icon: 20px;
+  --icon-lg: 24px;
+
+  --control-h: 44px; /* every control floor; quiet buttons land here */
+  --control-h-cta: 46px; /* primary CTA — two steps above the floor */
+  --field-h: 48px; /* inputs stay roomier than buttons */
+  --control-min-w: 168px; /* label never wraps inside a control */
+  --cta-min-w: 200px;
+
+  --dur-press: 90ms;
+  --dur-edge: 160ms;
+  --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+
+  /* ---------------------------------------------------------------------
+     Motion — the four-behaviour budget (Phase 11).
+     Nothing here is a suggestion: components/motion.css is the only file
+     that may spend these, and it spends them on four named behaviours —
+     reveal, reveal-media, lift, chart-draw. Every one runs once; nothing
+     loops, nothing autoplays. --m-press keeps the 90ms of --dur-press
+     instead of restating it, so a press feels the same everywhere.
+     Over 600ms is a build failure (tools/audit.sh check 08).
+     --------------------------------------------------------------------- */
+  --m-reveal: 520ms;
+  --m-hover: 180ms;
+  --m-press: var(--dur-press);
+  --ease-reveal: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-hover: cubic-bezier(0.2, 0.6, 0.2, 1);
+}

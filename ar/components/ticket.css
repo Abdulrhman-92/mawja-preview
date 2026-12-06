@@ -1,0 +1,143 @@
+/* ==========================================================================
+   MAWJA — ticket · the one bounded object on a page
+
+   DOM contract (owned by the hero agent — do not add another skeleton):
+     .ticket[data-state] > .ticket__top (badge + .price)
+                       > .ticket__facts > .ticket__row ×3
+                       > .btn.btn--primary.btn--block
+                       > .ticket__note
+
+   Tokens: --navy-900 (1px frame), --r-object, --surface, --hairline,
+   --edge-strong (dashed divider), --edge (row rules), --sp-1..--sp-5,
+   --fs-h1 / --fs-h2 (price scale), --fs-small, --fs-micro,
+   --fw-semibold, --fw-medium, --lh-ui, --text, --text-muted.
+
+   Rules enforced here:
+   - exactly one ticket per page (audit check 09);
+   - no box-shadow — containers never cast one;
+   - radius --r-object, never a pill;
+   - the price is 32px, 28px below 400px, built from tokens because the
+     frozen scale has no 32px step (h1 - 2 hairlines / h2 + 2 hairlines);
+   - holds at 183px in a 375 viewport: every zone wraps, nothing forces
+     horizontal scroll;
+   - the gradient always sits on the only action still possible: open →
+     register, waitlist → waitlist, closed → Discord. Never a grey disabled
+     primary. data-state is a marker; the badge variant carries the colour,
+     and the frame, price and facts never change with state.
+   ========================================================================== */
+
+.ticket {
+  display: grid;
+  gap: var(--sp-4);
+  min-inline-size: 0;
+  padding: var(--sp-4);
+  background-color: var(--surface);
+  border: var(--hairline) solid var(--navy-900);
+  border-radius: var(--r-object);
+}
+
+/* --- top zone: status badge + price -------------------------------------- */
+
+.ticket__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2) var(--sp-3);
+  min-inline-size: 0;
+}
+
+/* 34px - 1px - 1px = 32px; the scale has no 32 step and tokens are frozen. */
+.ticket__top .price {
+  font-size: calc(var(--fs-h1) - var(--hairline) - var(--hairline));
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-ui);
+  color: var(--text);
+}
+
+/* The word carries the status, so at 183px it wraps instead of clipping. */
+.ticket .badge {
+  flex: none;
+  max-inline-size: 100%;
+  white-space: normal;
+  text-align: start;
+}
+
+/* --- facts: dashed divider, then label/value rows ------------------------ */
+
+.ticket__facts {
+  min-inline-size: 0;
+  padding-block-start: var(--sp-1);
+  border-block-start: var(--hairline) dashed var(--edge-strong);
+}
+
+.ticket__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp-1) var(--sp-3);
+  min-inline-size: 0;
+  padding-block: var(--sp-3);
+}
+
+.ticket__row + .ticket__row {
+  border-block-start: var(--hairline) solid var(--edge);
+}
+
+.ticket__label {
+  font-size: var(--fs-small);
+  line-height: var(--lh-ui);
+  color: var(--text-muted);
+}
+
+/* margin-inline-start keeps the value on the inline-end even when it wraps. */
+.ticket__value {
+  margin-inline-start: auto;
+  font-size: var(--fs-small);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-ui);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+  color: var(--text);
+  text-align: end;
+}
+
+/* --- CTA slot ------------------------------------------------------------ */
+
+/* The control keeps its 44px floor; only the label may break at 183px. */
+.ticket .btn--block {
+  inline-size: 100%;
+  min-inline-size: 0;
+  padding-inline: var(--sp-4);
+  white-space: normal;
+}
+
+/* The gradient marks the only action that is still possible (D10, restated):
+   register in open, join the waitlist in waitlist, open Discord in closed.
+   The hero keeps .btn--primary on that live action in all three states; a
+   closed ticket must never render a grey disabled primary. Badge colour is
+   the badge variant's job, so no state selector rewrites the control here. */
+
+/* --- note ---------------------------------------------------------------- */
+
+.ticket__note {
+  font-size: var(--fs-micro);
+  line-height: var(--lh-ui);
+  color: var(--text-muted);
+  text-align: center;
+}
+
+@media (max-width: 399px) {
+  /* 26px + 1px + 1px = 28px under 400px. */
+  .ticket__top .price {
+    font-size: calc(var(--fs-h2) + var(--hairline) + var(--hairline));
+  }
+}
+
+@media (min-width: 768px) {
+  .ticket {
+    gap: var(--sp-5);
+    padding: var(--sp-5);
+  }
+}

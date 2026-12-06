@@ -1,0 +1,679 @@
+/* ==========================================================================
+   MAWJA — hero
+   --------------------------------------------------------------------------
+   The base's split hero geometry, refilled with MAWJA content: copy on the
+   inline-start (right in RTL), a brand photograph on the inline-end, and the
+   workshop ticket floating on that photograph.
+
+   Colour comes from css/identity.css only, with one exception: the ticket v2
+   spec fixes a bottom CTA stop (#084F6C), a rim (#063E55) and the open-status
+   tint. All three exist in tokens/theme.css (action-900, action-950, --open-*)
+   but the identity layer that this prototype actually loads does not expose
+   them yet, so they are declared once, scoped to .hero-section, under LOCAL.
+   When identity.css grows those names they collapse to var(--action-900) etc.
+
+   Geometry lives here, not in the tokens: the prototype loads a token-free
+   identity layer, so sizes, radii and spacing are stated in px exactly as the
+   other 13 section files do.
+   ========================================================================== */
+
+/* --- shell ---------------------------------------------------------------- */
+
+.hero-wrap {
+  padding: 92px 16px 0;
+}
+
+.hero-section {
+  /* LOCAL — the two CTA stops and the open-status triple (see header). */
+  --ticket-cta-top: var(--action-600);
+  --ticket-cta-mid: var(--action-700);
+  --ticket-cta-bot: #084f6c;
+  --ticket-cta-rim: #063e55;
+  --ticket-open-tint: #e7f4ec;
+  --ticket-open-edge: #2f7d4f;
+  --ticket-open-ink: #1d5c3c;
+
+  /* #E6EDF2: the midpoint of paper-300 and paper-200, stated from tokens. */
+  --ticket-edge: color-mix(in srgb, var(--paper-300) 50%, var(--paper-200));
+  --ticket-shadow: 0 24px 48px -24px color-mix(in srgb, var(--navy-900) 28%, transparent);
+  --ticket-shadow-hover: 0 32px 56px -24px color-mix(in srgb, var(--navy-900) 38%, transparent);
+  --ticket-notch: var(--surface-deep);
+  --ticket-pad: 16px;
+
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  max-width: 1360px;
+  margin-inline: auto;
+  overflow: hidden;
+  border-radius: 22px;
+  background-color: var(--surface-deep);
+  background-image:
+    radial-gradient(90% 70% at 82% 0%, color-mix(in srgb, var(--action-600) 24%, transparent) 0%, transparent 62%),
+    linear-gradient(150deg, var(--navy-800) 0%, var(--navy-900) 46%, var(--surface-deep) 100%);
+  color: var(--paper-50);
+}
+
+/* The photograph only has room once the hero splits in two. Under 1024 the
+   ticket's own strip is the brand image. */
+.hero-panel {
+  display: none;
+}
+
+/* --- layout --------------------------------------------------------------- */
+
+.hero-inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "eyebrow"
+    "title"
+    "lead"
+    "actions"
+    "ticket"
+    "ridge";
+  padding: 26px 18px 30px;
+}
+
+/* --- eyebrow -------------------------------------------------------------- */
+
+.hero-eyebrow {
+  grid-area: eyebrow;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 14px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: 0.01em;
+  color: var(--accent-ink-deep);
+}
+
+.hero-eyebrow-rule {
+  display: block;
+  flex: none;
+  width: 26px;
+  height: 2px;
+  border-radius: 2px;
+  background-color: var(--action-300);
+}
+
+/* --- headline ------------------------------------------------------------- */
+
+.hero-title {
+  grid-area: title;
+  margin: 0 0 16px;
+  font-size: clamp(28px, 7.6vw, 34px);
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: 0;
+  color: var(--paper-50);
+}
+
+/* --- lead ----------------------------------------------------------------- */
+
+.hero-lead {
+  grid-area: lead;
+  margin: 0 0 22px;
+  max-width: 52ch;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.95;
+  color: var(--paper-300);
+}
+
+/* --- copy-side CTAs ------------------------------------------------------- */
+
+.hero-actions {
+  grid-area: actions;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 26px;
+}
+
+.hero-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0 18px;
+  border: 1px solid transparent;
+  border-radius: 50px;
+  font-family: var(--font-ar);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.35;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 180ms ease, border-color 180ms ease, transform 90ms ease;
+}
+
+/* Solid action on the deep panel: the page carries one gradient, and it is
+   spent on the ticket's register button, not here. */
+.hero-btn--primary {
+  background-color: var(--action-600);
+  border-color: var(--action-600);
+  color: var(--paper-50);
+}
+
+.hero-btn--primary:hover {
+  background-color: var(--action-800);
+  border-color: var(--action-800);
+}
+
+.hero-btn--ghost {
+  background-color: color-mix(in srgb, var(--paper-50) 4%, transparent);
+  border-color: color-mix(in srgb, var(--paper-50) 34%, transparent);
+  color: var(--paper-50);
+}
+
+.hero-btn--ghost:hover {
+  background-color: color-mix(in srgb, var(--paper-50) 10%, transparent);
+  border-color: color-mix(in srgb, var(--paper-50) 58%, transparent);
+}
+
+.hero-btn:active {
+  transform: translateY(1px);
+}
+
+.hero-btn:focus-visible {
+  outline: 2px solid var(--paper-50);
+  outline-offset: 3px;
+}
+
+/* --- the ticket ----------------------------------------------------------- */
+
+.hero-ticket {
+  grid-area: ticket;
+  justify-self: center;
+  width: 100%;
+  margin: 0 0 18px;
+  background-color: var(--paper-50);
+  border: 1px solid var(--ticket-edge);
+  border-radius: 20px;
+  box-shadow: var(--ticket-shadow);
+  color: var(--paper-900);
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.hero-ticket-media {
+  position: relative;
+  height: 110px;
+  overflow: hidden;
+  border-radius: 19px 19px 0 0;
+  background-color: var(--surface-deep);
+}
+
+/* At 380×128 the full frame would fit the strip and the chart would shrink to
+   a grey smear. The element is 220% wide, so object-fit: cover crops the frame
+   to a horizontal window over the candles; the left offset chooses that window. */
+.hero-ticket-media img {
+  position: absolute;
+  top: 0;
+  left: -82%;
+  width: 220%;
+  max-width: none;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 58%;
+}
+
+/* Navy at the top so the status chip sits on a dark ground; white at the
+   bottom so the photograph melts into the card body. */
+.hero-ticket-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to bottom,
+      color-mix(in srgb, var(--surface-deep) 76%, transparent) 0%,
+      color-mix(in srgb, var(--surface-deep) 38%, transparent) 46%,
+      color-mix(in srgb, var(--surface-deep) 6%, transparent) 74%),
+    linear-gradient(to top,
+      var(--paper-50) 0%,
+      transparent 11%);
+  pointer-events: none;
+}
+
+.hero-ticket-status {
+  position: absolute;
+  inset-block-start: 12px;
+  inset-inline-start: 12px;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 9px;
+  border: 1px solid var(--ticket-open-edge);
+  border-radius: 10px;
+  background-color: var(--ticket-open-tint);
+  color: var(--ticket-open-ink);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.35;
+  box-shadow: 0 4px 12px -6px color-mix(in srgb, var(--surface-deep) 55%, transparent);
+}
+
+.hero-ticket-dot {
+  display: block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--ticket-open-edge);
+}
+
+.hero-ticket-body {
+  padding: 16px var(--ticket-pad) 0;
+}
+
+.hero-price {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin: 0;
+}
+
+.hero-price-num {
+  font-family: var(--font-en);
+  font-size: 44px;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+  color: var(--paper-900);
+}
+
+.hero-price-sar {
+  width: 24px;
+  height: auto;
+  fill: currentColor;
+  color: var(--paper-900);
+  transform: translateY(3px);
+}
+
+.hero-price-note {
+  margin: 2px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--paper-700);
+}
+
+/* Three chips, never ledger rows: the facts are objects, not a table. */
+.hero-chips {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin: 14px 0 0;
+  list-style: none;
+}
+
+.hero-chip {
+  display: grid;
+  grid-template-columns: 15px max-content;
+  grid-template-areas:
+    "ico label"
+    "ico value";
+  align-content: center;
+  justify-content: center;
+  column-gap: 5px;
+  min-width: 0;
+  padding: 8px 7px;
+  border-radius: 10px;
+  background-color: var(--paper-100);
+}
+
+.hero-chip-ico {
+  grid-area: ico;
+  align-self: center;
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: var(--paper-700);
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.hero-chip-label {
+  grid-area: label;
+  font-size: 11px;
+  line-height: 1.35;
+  color: var(--paper-700);
+}
+
+.hero-chip-value {
+  grid-area: value;
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.35;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+  color: var(--paper-900);
+}
+
+/* Perforation — one dashed rule with a 12px notch at each end. The notch is a
+   generated circle, never a DOM node: half sits inside the card, half outside,
+   so the edge reads as punched. It is filled with the section ground (the
+   card floats on the photograph, not on the cream page, so a cream notch
+   would read as a speck), and the surface it reveals is what is actually
+   behind the card. */
+.hero-ticket-perf {
+  position: relative;
+  margin-block: 16px 0;
+  border-block-start: 1px dashed var(--paper-300);
+}
+
+.hero-ticket-perf::before,
+.hero-ticket-perf::after {
+  content: "";
+  position: absolute;
+  inset-block-start: -6.5px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: var(--ticket-notch);
+}
+
+.hero-ticket-perf::before { inset-inline-start: -7px; }
+.hero-ticket-perf::after  { inset-inline-end: -7px; }
+
+.hero-ticket-foot {
+  padding: 16px var(--ticket-pad) 18px;
+}
+
+/* The one gradient in the viewport: 174°, three stops, 1px rim, 1px top
+   highlight. Scoped above .btn-cta so the base class supplies the control
+   shell and this block supplies the approved MAWJA surface. */
+.hero-ticket .hero-ticket-cta {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  min-height: 46px;
+  padding: 0 16px;
+  border: 1px solid var(--ticket-cta-rim);
+  border-radius: 10px;
+  background-color: var(--ticket-cta-bot);
+  background-image: linear-gradient(174deg,
+    var(--ticket-cta-top) 0%,
+    var(--ticket-cta-mid) 52%,
+    var(--ticket-cta-bot) 100%);
+  color: var(--paper-50);
+  font-family: var(--font-ar);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.35;
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--paper-50) 26%, transparent);
+  transition: transform 90ms ease, filter 180ms ease, box-shadow 180ms ease;
+}
+
+.hero-ticket .hero-ticket-cta:hover {
+  border-color: var(--ticket-cta-rim);
+  background-color: var(--ticket-cta-bot);
+  background-image: linear-gradient(174deg,
+    var(--ticket-cta-top) 0%,
+    var(--ticket-cta-mid) 52%,
+    var(--ticket-cta-bot) 100%);
+  transform: none;
+  filter: brightness(1.06);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--paper-50) 32%, transparent),
+    0 2px 8px -2px color-mix(in srgb, var(--navy-900) 26%, transparent);
+}
+
+.hero-ticket .hero-ticket-cta:active {
+  transform: translateY(1px);
+  filter: brightness(0.97);
+}
+
+.hero-ticket .hero-ticket-cta:focus-visible {
+  outline: 2px solid var(--navy-900);
+  outline-offset: 3px;
+}
+
+.hero-ticket-note {
+  margin: 10px 0 0;
+  font-size: 12px;
+  line-height: 1.5;
+  text-align: center;
+  color: var(--paper-700);
+}
+
+/* Lift — 3px, 180ms, hover-capable pointers only. */
+@media (hover: hover) {
+  .hero-ticket:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--ticket-shadow-hover);
+  }
+}
+
+/* --- fact ridge ----------------------------------------------------------- */
+
+.hero-ridge {
+  grid-area: ridge;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hero-fact {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+  padding: 11px 10px;
+  border-block-start: 1px solid color-mix(in srgb, var(--paper-50) 16%, transparent);
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--paper-300);
+}
+
+.hero-fact:nth-child(even) {
+  border-inline-start: 1px solid color-mix(in srgb, var(--paper-50) 16%, transparent);
+}
+
+.hero-fact-num {
+  font-family: var(--font-en);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+  color: var(--paper-50);
+}
+
+/* ==========================================================================
+   ≥ 768 — tablet: still one column, more air.
+   ========================================================================== */
+
+@media (min-width: 768px) {
+  .hero-wrap { padding: 104px 24px 0; }
+
+  .hero-section { border-radius: 26px; }
+
+  .hero-inner { padding: 40px 40px 44px; }
+
+  .hero-eyebrow { margin-bottom: 18px; }
+
+  .hero-title {
+    margin-bottom: 20px;
+    font-size: clamp(32px, 4.6vw, 40px);
+  }
+
+  .hero-lead {
+    margin-bottom: 26px;
+    font-size: 16px;
+  }
+
+  .hero-actions { gap: 12px; margin-bottom: 30px; }
+
+  .hero-btn { padding: 0 24px; }
+
+  .hero-ticket { margin-bottom: 22px; }
+
+  .hero-ticket-media { height: 120px; }
+
+  .hero-ticket-body {
+    display: grid;
+    grid-template-columns: minmax(0, 180px) minmax(0, 1fr);
+    grid-template-areas:
+      "price chips"
+      "note  chips";
+    align-items: end;
+    column-gap: 24px;
+    padding: 18px 20px 0;
+  }
+
+  .hero-price { grid-area: price; }
+
+  .hero-price-note { grid-area: note; }
+
+  /* 640px of card: the price and the facts share one band instead of the
+     price floating alone over 300px of white. */
+  .hero-chips {
+    grid-area: chips;
+    align-self: start;
+    margin-top: 0;
+  }
+
+  .hero-ticket-perf { margin-top: 18px; }
+
+  .hero-ticket-foot { padding: 18px 20px 20px; }
+
+  /* Four facts on one ridge from tablet up; 2×2 only on phones. */
+  .hero-ridge { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+  .hero-fact { padding: 14px 12px; }
+
+  .hero-fact:nth-child(even) { border-inline-start: 0; }
+
+  .hero-fact + .hero-fact {
+    border-inline-start: 1px solid color-mix(in srgb, var(--paper-50) 16%, transparent);
+  }
+}
+
+/* ==========================================================================
+   ≥ 1024 — the split: copy on the inline-start, ticket on the photograph.
+   ========================================================================== */
+
+@media (min-width: 1024px) {
+  .hero-panel {
+    display: block;
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: 0;
+    z-index: 0;
+    width: 52%;
+  }
+
+  .hero-panel img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 26% 48%;
+  }
+
+  /* Opaque at the seam, so the photograph grows out of the deep panel; the
+     outer edge keeps enough image to read as a trading floor. */
+  .hero-panel::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(to left,
+      var(--surface-deep) 0%,
+      color-mix(in srgb, var(--surface-deep) 68%, transparent) 26%,
+      color-mix(in srgb, var(--surface-deep) 36%, transparent) 70%,
+      color-mix(in srgb, var(--surface-deep) 48%, transparent) 100%);
+  }
+
+  .hero-inner {
+    grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
+    grid-template-areas:
+      "eyebrow ticket"
+      "title   ticket"
+      "lead    ticket"
+      "actions ticket"
+      "ridge   ticket";
+    align-content: center;
+    column-gap: 36px;
+    min-height: 560px;
+    padding: 56px 40px 56px 44px;
+  }
+
+  .hero-eyebrow {
+    align-self: end;
+    margin-bottom: 20px;
+  }
+
+  .hero-title {
+    margin-bottom: 20px;
+    max-width: 15em;
+    font-size: clamp(34px, 3.55vw, 50px);
+  }
+
+  .hero-lead {
+    margin-bottom: 28px;
+    max-width: 46ch;
+  }
+
+  .hero-actions { margin-bottom: 32px; }
+
+  .hero-ticket {
+    align-self: center;
+    justify-self: center;
+    width: 380px;
+    max-width: 100%;
+    margin: 0;
+  }
+
+  /* The card is 380px again: back to the stacked body. */
+  .hero-ticket-body {
+    display: block;
+    padding: 18px 20px 0;
+  }
+
+  .hero-chips { margin-top: 14px; }
+
+  .hero-ridge {
+    align-self: start;
+  }
+
+  .hero-fact { padding: 14px; }
+}
+
+/* ==========================================================================
+   ≥ 1280 — breathe.
+   ========================================================================== */
+
+@media (min-width: 1280px) {
+  .hero-inner { padding: 64px 56px 64px 64px; }
+
+  .hero-ticket-media { height: 128px; }
+}
+
+/* ==========================================================================
+   Motion budget: the ticket's hover is the only repeatable gesture in this
+   section, and `reduce` removes it.
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-btn,
+  .hero-ticket,
+  .hero-ticket .hero-ticket-cta {
+    transition: none;
+  }
+
+  .hero-btn:active,
+  .hero-ticket:hover,
+  .hero-ticket .hero-ticket-cta:active {
+    transform: none;
+  }
+}

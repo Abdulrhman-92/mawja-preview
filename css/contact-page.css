@@ -1,0 +1,186 @@
+/* ===================== CONTACT PAGE =====================
+   One paper-100 band. The form is the home #booking form copied verbatim, so
+   its field rules come from booking.css; this file only owns the page frame
+   (title, two-column measure, facts panel). Fields stay white — on the cool
+   band that is what gives them their edge. From 1024 the facts panel sits on
+   the left of the form at a fixed 320px; below that it drops under it. */
+
+.ctp-section {
+  padding: 136px 24px 96px;
+  background: var(--paper-100);
+}
+
+.ctp-inner {
+  max-width: 1120px;
+  margin-inline: auto;
+}
+
+/* --- title block --------------------------------------------------------- */
+.ctp-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent-ink);
+  letter-spacing: 0.08em;
+  margin: 0 0 14px;
+}
+
+.ctp-title {
+  font-size: clamp(30px, 3.4vw, 46px);
+  font-weight: 700;
+  color: var(--text-dark);
+  line-height: 1.3;
+  margin: 0 0 14px;
+}
+
+.ctp-lead {
+  max-width: 62ch;
+  font-size: 16px;
+  line-height: 1.9;
+  color: var(--text-muted);
+  margin: 0 0 48px;
+}
+
+.ctp-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 64px;
+  align-items: start;
+}
+
+.ctp-form-col {
+  max-width: 640px;
+}
+
+/* the copied form keeps its own rhythm; only the column gap is page-owned */
+.ctp-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.ctp-form .booking-field input,
+.ctp-form .booking-field textarea {
+  border-color: var(--paper-300);
+}
+
+.ctp-form .booking-field input:focus,
+.ctp-form .booking-field textarea:focus {
+  border-color: var(--accent-ink);
+}
+
+.ctp-form .booking-btn {
+  align-self: flex-start;
+}
+
+/* --- facts panel --------------------------------------------------------- */
+.ctp-facts {
+  background: var(--paper-50);
+  border: 1px solid var(--edge-cool);
+  border-radius: 18px;
+  padding: 28px;
+}
+
+.ctp-fact {
+  padding-block: 18px;
+  border-block-start: 1px solid var(--edge-cool);
+}
+
+.ctp-fact:first-child {
+  padding-block-start: 0;
+  border-block-start: 0;
+}
+
+.ctp-fact:last-child {
+  padding-block-end: 0;
+}
+
+.ctp-fact-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin: 0 0 6px;
+}
+
+.ctp-fact-value {
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--text-dark);
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.ctp-fact-value a {
+  color: var(--accent-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.ctp-fact-value a:hover {
+  color: var(--gold-dark);
+}
+
+.ctp-fact-value a:focus-visible {
+  outline: 2px solid var(--action-700);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.ctp-fact-value [dir="ltr"] {
+  unicode-bidi: isolate;
+  font-family: var(--font-en);
+  font-variant-numeric: tabular-nums;
+}
+
+/* --- responsive ---------------------------------------------------------- */
+@media (max-width: 1024px) {
+  .ctp-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+  }
+  .ctp-form-col { max-width: 640px; }
+  .ctp-facts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0 24px;
+  }
+  .ctp-fact {
+    padding-block: 0;
+    border-block-start: 0;
+    border-inline-start: 1px solid var(--edge-cool);
+    padding-inline-start: 20px;
+  }
+  .ctp-fact:first-child {
+    border-inline-start: 0;
+    padding-inline-start: 0;
+  }
+}
+
+@media (max-width: 900px) {
+  .ctp-section { padding: 120px 20px 72px; }
+  .ctp-lead { margin-bottom: 40px; }
+}
+
+@media (max-width: 700px) {
+  .ctp-facts {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .ctp-fact,
+  .ctp-fact:first-child {
+    padding-block: 16px;
+    border-inline-start: 0;
+    padding-inline-start: 0;
+    border-block-start: 1px solid var(--edge-cool);
+  }
+  .ctp-fact:first-child {
+    padding-block-start: 0;
+    border-block-start: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .ctp-section { padding: 112px 16px 64px; }
+  .ctp-facts { padding: 22px; }
+  .ctp-form .booking-btn { align-self: stretch; text-align: center; }
+}

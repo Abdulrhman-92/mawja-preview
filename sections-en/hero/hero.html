@@ -1,0 +1,120 @@
+<!-- ==========================================================================
+     MAWJA — hero · workshop ticket over the market (ENGLISH)
+     --------------------------------------------------------------------------
+     Geometry is the base's split hero: a deep panel on the inline-start
+     (left in LTR) and a brand photograph on the inline-end. The content is
+     MAWJA's: eyebrow → h1 → lead → two CTAs → ridge, with the ticket as the
+     object on the picture side.
+
+     DOM order is the mobile order: the ticket sits below the CTAs and above
+     the ridge so the register action is always reachable first. The desktop
+     grid only moves the ticket to column 2 (grid-template-areas), never the
+     DOM, so the reading order stays identical at every width.
+
+     Injected into design/v1/en/, so every asset path carries one `../`.
+     All colour comes from the identity layer (css/identity.css).
+     ========================================================================== -->
+<div class="hero-wrap">
+  <section class="hero-section" aria-labelledby="hero-title">
+
+    <!-- photograph, inline-end half only — decorative -->
+    <div class="hero-panel" aria-hidden="true">
+      <img
+        src="assets/brand/chart-dark.jpg"
+        alt=""
+        width="1400" height="933"
+        loading="eager" decoding="async">
+    </div>
+
+    <div class="hero-inner">
+
+      <p class="hero-eyebrow">
+        <span class="hero-eyebrow-rule" aria-hidden="true"></span>
+        Next workshop
+      </p>
+
+      <h1 class="hero-title" id="hero-title">Learn to read the market<br>step by step</h1>
+
+      <p class="hero-lead">
+        Educational workshops in Arabic for understanding price movement, the basics of gold and US options trading, and risk management — with practical examples and live market analysis in some workshops.
+      </p>
+
+      <div class="hero-actions">
+        <a class="hero-btn hero-btn--primary" href="index.html#booking" data-placeholder="registration-url">Register for the workshop</a>
+        <a class="hero-btn hero-btn--ghost" href="workshops.html">Explore the workshops</a>
+      </div>
+
+      <!-- ================== THE TICKET ================== -->
+      <aside class="hero-ticket" aria-label="Workshop registration card">
+
+        <div class="hero-ticket-media">
+          <img
+            src="assets/brand/chart-dark.jpg"
+            alt=""
+            width="1400" height="933"
+            loading="lazy" decoding="async">
+          <span class="hero-ticket-status">
+            <span class="hero-ticket-dot" aria-hidden="true"></span>
+            Registration open
+          </span>
+        </div>
+
+        <div class="hero-ticket-body">
+          <p class="hero-price">
+            <bdi class="hero-price-num" dir="ltr">1,000</bdi>
+            <svg class="hero-price-sar" viewBox="0 0 1124.14 1256.39" role="img" aria-label="Saudi riyal (SAR)" focusable="false">
+              <path d="M699.62,1113.02h0c-20.06,44.48-33.32,92.75-38.4,143.37l424.51-90.24c20.06-44.47,33.31-92.75,38.4-143.37l-424.51,90.24Z"/>
+              <path d="M1085.73,895.8c20.06-44.47,33.32-92.75,38.4-143.37l-330.68,70.33v-135.2l292.27-62.11c20.06-44.47,33.32-92.75,38.4-143.37l-330.68,70.27V66.13c-50.67,28.45-95.67,66.32-132.25,110.99v403.35l-132.25,28.11V0c-50.67,28.44-95.67,66.32-132.25,110.99v525.69l-295.91,62.88c-20.06,44.47-33.33,92.75-38.42,143.37l334.33-71.05v170.26l-358.3,76.14c-20.06,44.47-33.32,92.75-38.4,143.37l375.04-79.7c30.53-6.35,56.77-24.4,73.83-49.24l68.78-101.97v-.02c7.14-10.55,11.3-23.27,11.3-36.97v-149.98l132.25-28.11v270.4l424.53-90.28Z"/>
+            </svg>
+          </p>
+          <p class="hero-price-note">Covers all four sessions</p>
+
+          <ul class="hero-chips" role="list">
+            <li class="hero-chip">
+              <svg class="hero-chip-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <rect x="3" y="5" width="18" height="15" rx="2"/>
+                <path d="M8 3v4M16 3v4M3 10h18"/>
+              </svg>
+              <span class="hero-chip-label">Date</span>
+              <span class="hero-chip-value">12 December</span>
+            </li>
+            <li class="hero-chip">
+              <svg class="hero-chip-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <circle cx="12" cy="12" r="9"/>
+                <path d="M12 7.5V12l3 2"/>
+              </svg>
+              <span class="hero-chip-label">Time</span>
+              <span class="hero-chip-value">8:00 PM</span>
+            </li>
+            <li class="hero-chip">
+              <svg class="hero-chip-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <circle cx="9" cy="8" r="3.5"/>
+                <path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/>
+                <path d="M16.5 4.7a3.6 3.6 0 0 1 0 6.9"/>
+                <path d="M18.8 14.4c1.8.8 2.7 2.6 2.7 5.6"/>
+              </svg>
+              <span class="hero-chip-label">Seats</span>
+              <span class="hero-chip-value">6 seats</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="hero-ticket-perf" aria-hidden="true"></div>
+
+        <div class="hero-ticket-foot">
+          <a class="btn-cta hero-ticket-cta" href="index.html#booking" data-placeholder="registration-url">Reserve your seat</a>
+          <p class="hero-ticket-note">Prices in Saudi riyals · Mecca time</p>
+        </div>
+
+      </aside>
+
+      <ul class="hero-ridge" role="list">
+        <li class="hero-fact"><bdi class="hero-fact-num">4</bdi><span class="hero-fact-label">sessions</span></li>
+        <li class="hero-fact"><bdi class="hero-fact-num">12</bdi><span class="hero-fact-label">hours</span></li>
+        <li class="hero-fact"><span class="hero-fact-label">Beginner level</span></li>
+        <li class="hero-fact"><span class="hero-fact-label">Live online</span></li>
+      </ul>
+
+    </div>
+  </section>
+</div>

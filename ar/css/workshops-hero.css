@@ -1,0 +1,241 @@
+/* ==========================================================================
+   MAWJA — workshops hero
+   --------------------------------------------------------------------------
+   White two-zone band: copy on the inline-start, a framed-by-nothing fact
+   ledger on the other side. Colour comes from the identity layer only
+   (paper-50, text-dark, text-muted, accent-ink, action-600, navy-900).
+   No image, no card frame, no shadow.
+   ========================================================================== */
+
+.ws-hero {
+  background-color: var(--paper-50);
+  padding: 152px 24px 64px;
+}
+
+.ws-hero-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 40px;
+  max-width: 1120px;
+  margin-inline: auto;
+}
+
+.ws-hero-copy {
+  min-inline-size: 0;
+}
+
+/* Arabic eyebrow: no uppercase, so presence comes from weight plus one 2px
+   sky rule on the leading edge. */
+.ws-hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 18px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--accent-ink);
+}
+
+.ws-hero-eyebrow::before {
+  content: "";
+  inline-size: 24px;
+  block-size: 2px;
+  background-color: var(--action-600);
+}
+
+.ws-hero-title {
+  margin: 0 0 18px;
+  font-size: clamp(48px, 8vw, 76px);
+  font-weight: 600;
+  line-height: 1.45; /* Arabic heading floor — never below 1.45 */
+  color: var(--text-dark);
+  letter-spacing: 0;
+}
+
+.ws-hero-lead {
+  max-width: 620px;
+  margin: 0 0 26px;
+  font-size: clamp(17px, 2vw, 20px);
+  font-weight: 400;
+  line-height: 1.8;
+  color: var(--text-muted);
+}
+
+.ws-hero-fact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  margin: 0 0 34px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--text-muted);
+}
+
+.ws-hero-dot {
+  inline-size: 7px;
+  block-size: 7px;
+  flex: none;
+  border-radius: 50%;
+  background-color: var(--action-600);
+}
+
+/* --- the fact ledger ------------------------------------------------------
+   Four rows, one hairline each, no frame and no background: the block reads
+   as a record on the paper, not as a second card. Labels are muted, values
+   are navy and tabular; the only mark is the 2px sky rule on the title. */
+
+.ws-hero-facts {
+  min-inline-size: 0;
+  max-inline-size: 520px;
+}
+
+.ws-hero-facts-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 14px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--text-muted);
+}
+
+.ws-hero-facts-title::before {
+  content: "";
+  inline-size: 24px;
+  block-size: 2px;
+  flex: none;
+  background-color: var(--action-600);
+}
+
+.ws-ledger {
+  margin: 0;
+  border-block-start: 1px solid var(--edge-cool);
+}
+
+.ws-ledger-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block: 13px;
+  border-block-end: 1px solid var(--edge-cool);
+}
+
+.ws-ledger-row dt {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.ws-ledger-row dd {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--text-dark);
+  text-align: end;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+/* Secondary action: an outline, not a second gradient. The page's only filled
+   action is the live workshop's register button in the grid below. */
+.ws-hero-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-block-size: 46px;
+  padding-inline: 22px;
+  border: 1px solid var(--edge-cool);
+  border-radius: 999px;
+  background-color: var(--paper-50);
+  color: var(--text-dark);
+  font-family: var(--font-ar);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-decoration: none;
+  transition:
+    border-color 180ms ease,
+    color 180ms ease,
+    background-color 180ms ease;
+}
+
+.ws-hero-cta:hover {
+  border-color: var(--action-600);
+  color: var(--accent-ink);
+  background-color: var(--paper-100);
+}
+
+.ws-hero-cta:active {
+  transform: translateY(1px);
+}
+
+.ws-hero-cta:focus-visible {
+  outline: 2px solid var(--navy-900);
+  outline-offset: 3px;
+}
+
+.ws-arrow {
+  inline-size: 16px;
+  block-size: 16px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (min-width: 768px) {
+  .ws-hero {
+    padding: 168px 32px 72px;
+  }
+
+  .ws-hero-inner {
+    gap: 44px;
+  }
+
+  .ws-hero-title {
+    margin-block-end: 20px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .ws-hero {
+    padding: 184px 48px 88px;
+  }
+
+  .ws-hero-inner {
+    grid-template-columns: minmax(0, 1fr) 340px;
+    gap: 64px;
+    align-items: start;
+  }
+
+  .ws-hero-facts {
+    max-inline-size: none;
+  }
+}
+
+@media (min-width: 1280px) {
+  .ws-hero-inner {
+    grid-template-columns: minmax(0, 1fr) 360px;
+    gap: 88px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ws-hero-cta {
+    transition: none;
+  }
+
+  .ws-hero-cta:active {
+    transform: none;
+  }
+}

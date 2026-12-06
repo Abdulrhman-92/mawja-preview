@@ -1,0 +1,317 @@
+/* ===================== WHY CHOOSE US =====================
+   Rhythm position 5 — PAPER-100 band (#F5F8FA). Tiles and the quote box are
+   white (1.07:1 fill against the band, 1.11:1 through the #E6EDF2 hairline),
+   so the objects are the lightest thing in the section. */
+.why-choose-section {
+  position: relative;
+  padding: 80px 24px;
+  background: var(--paper-100);
+  overflow: hidden;
+}
+.why-choose-container {
+  position: relative;
+  z-index: 1;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 80px 64px;
+}
+
+/* ---- Chart-paper grid ------------------------------------------------
+   Same single texture as #services: 1px sky lines on a 32px pitch at 3.5%,
+   confined to the band's top padding strip so no text ever sits on it, faded
+   at all four edges, and not rendered below 768. No image, no SVG. */
+@media (min-width: 768px) {
+  .why-choose-section::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    height: 72px;
+    background-image:
+      repeating-linear-gradient(to right, var(--gridline) 0 1px, transparent 1px 32px),
+      repeating-linear-gradient(to bottom, var(--gridline) 0 1px, transparent 1px 32px);
+    /* mask alpha only — the colour here is luminance, never paint */
+    -webkit-mask-image: radial-gradient(ellipse 72% 120% at 50% 0%, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0) 72%);
+    mask-image: radial-gradient(ellipse 72% 120% at 50% 0%, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0) 72%);
+    pointer-events: none;
+    z-index: 0;
+  }
+}
+.why-choose-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+/* ---- Images side ---- */
+.why-choose-images {
+  position: relative;
+  display: flex;
+  gap: 24px;
+  padding: 0 0 28px 28px; /* bottom + left padding to show gold block */
+}
+
+/* Sky block behind the images — brand water, not an ornament */
+.why-choose-images::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 55%;
+  height: 50%;
+  background: var(--gold-primary);
+  border-radius: 24px;
+  z-index: 0;
+}
+
+.why-choose-img {
+  position: relative;
+  width: calc(50% - 12px);
+  z-index: 1;
+}
+
+.why-choose-img.img-2 {
+  margin-top: 90px;
+}
+
+.why-fig {
+  display: block;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.why-fig img {
+  width: 100%;
+  aspect-ratio: 1 / 1.55;
+  object-fit: cover;
+  object-position: top center;
+  border-radius: 20px;
+  display: block;
+  background: var(--gold-light); /* placeholder color while image loads */
+}
+
+/* ensure images are visible even before GSAP fires */
+#whyImg1, #whyImg2 {
+  visibility: visible;
+  opacity: 1;
+}
+
+/* Vertical rotated text */
+.why-years-badge {
+  position: absolute;
+  left: 10px;
+  bottom: 40px;
+  transform: rotate(180deg);
+  writing-mode: vertical-rl;
+  z-index: 2;
+}
+.why-years-badge p {
+  font-family: var(--font-ar);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--white);
+  margin: 0;
+}
+
+/* ---- Content side ---- */
+.why-choose-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.why-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(14,124,168,0.10);
+  border: 1px solid rgba(14,124,168,0.26);
+  color: var(--accent-ink);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 7px 16px;
+  border-radius: 50px;
+  margin-bottom: 20px;
+  width: fit-content;
+}
+.why-badge-dot {
+  width: 6px; height: 6px;
+  background: var(--gold-primary);
+  border-radius: 50%;
+  animation: pulse-dot 2s infinite;
+}
+
+.why-heading {
+  font-size: clamp(26px, 3vw, 44px);
+  font-weight: 700;
+  color: var(--text-dark);
+  line-height: 1.45;
+  margin-bottom: 20px;
+}
+
+.why-desc {
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--text-muted);
+  line-height: 1.9;
+  margin-bottom: 36px;
+}
+
+/* Feature grid — six honest claims, no icons */
+.why-features {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+.why-feature {
+  background: var(--paper-50);
+  border: 1px solid var(--edge-cool);
+  border-inline-start: 2px solid var(--action-600);
+  border-radius: 14px;
+  padding: 16px 18px;
+  transition: transform 250ms ease;
+}
+@media (hover: hover) {
+  .why-feature:hover { transform: translateY(-3px); }
+}
+.why-feature h3 {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin: 0 0 4px;
+  line-height: 1.4;
+}
+.why-feature p {
+  font-size: 12.5px;
+  color: var(--text-muted);
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* Quote box */
+.why-quote-box {
+  background: var(--paper-50);
+  border: 1px solid var(--edge-cool);
+  border-radius: 20px;
+  padding: 28px;
+}
+
+.why-quote {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--text-dark);
+  line-height: 1.75;
+  margin-bottom: 0;
+}
+
+/* Contact item inside quote box */
+.why-contact-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  border-top: 1px solid rgba(10,31,51,0.12);
+  margin-top: 28px;
+  padding-top: 28px;
+}
+
+.why-contact-icon {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.why-contact-icon img {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+}
+
+.why-phone-circle {
+  position: absolute;
+  bottom: -4px;
+  right: -8px;      /* RTL: right side = visual left */
+  width: 28px;
+  height: 28px;
+  background: var(--gold-primary);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  color: var(--white);
+  border: 2px solid var(--white);
+}
+
+/* fallback when no avatar image */
+.why-contact-icon img[style*="display:none"] ~ .why-phone-circle,
+.why-contact-icon img:not([src]) ~ .why-phone-circle {
+  position: static;
+  width: 48px;
+  height: 48px;
+  font-size: 18px;
+  border: none;
+}
+
+/* the icon-only state: no portrait, just the glyph in a circle */
+.why-contact-icon > .why-phone-circle:only-child {
+  position: static;
+  width: 48px;
+  height: 48px;
+  font-size: 18px;
+  border: none;
+}
+
+.why-contact-text p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.why-contact-text p a {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-right: 6px;
+  transition: color 200ms ease;
+}
+.why-contact-text p a:hover { color: var(--accent-ink); }
+
+/* ---- Responsive ---- */
+@media (max-width: 1024px) {
+  .why-choose-grid { gap: 48px; }
+  .why-choose-container { padding: 60px 40px; }
+}
+
+@media (max-width: 768px) {
+  .why-choose-section { padding: 40px 16px; }
+  /* the container is content, not a band: it carries no ground and no radius */
+  .why-choose-container { padding: 48px 28px; }
+  .why-choose-grid { grid-template-columns: 1fr; gap: 40px; }
+  .why-choose-images { padding: 0 0 20px 30px; }
+  .why-choose-img.img-2 { margin-top: 45px; }
+  .why-choose-images::before { width: 55%; height: 50%; border-radius: 16px; }
+  .why-features { gap: 10px; }
+}
+
+@media (max-width: 480px) {
+  .why-choose-section { padding: 24px 12px; }
+  .why-choose-container { padding: 36px 20px; }
+  .why-choose-images { gap: 14px; }
+  .why-quote-box { padding: 20px; }
+  .why-contact-text p a { font-size: 17px; }
+  .why-features { grid-template-columns: 1fr; }
+}
+
+/* ---- Reduced motion ---- */
+@media (prefers-reduced-motion: reduce) {
+  .why-feature { transition: none; }
+  .why-feature:hover { transform: none; }
+}

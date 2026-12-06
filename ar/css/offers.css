@@ -1,0 +1,277 @@
+/* ===================== OFFERS / TREATMENTS =====================
+   Rhythm position 4 — WHITE band. Rows are paper-100 (1.07:1 fill, 1.18:1
+   edge) and step one rung to paper-200 when open or hovered, so the row is an
+   object without a shadow and the open state stays inside the ramp. */
+.offers-section {
+  padding: 80px 0;
+  background: var(--paper-50);
+  overflow: hidden;
+}
+
+/* ── HEADING ── */
+.offers-top {
+  text-align: center;
+  margin-bottom: 48px;
+  padding: 0 24px;
+  direction: rtl;
+}
+.offers-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(14, 124, 168, 0.10);
+  border-radius: 30px;
+  padding: 6px 16px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent-ink);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+.offers-badge-dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--gold-primary);
+  flex-shrink: 0;
+}
+.offers-heading {
+  font-size: clamp(32px, 4vw, 52px);
+  font-weight: 700;
+  color: var(--text-dark);
+  margin: 0;
+  line-height: 1.2;
+}
+
+/* ── LIST ── */
+.offers-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  direction: rtl;
+  padding: 0 48px;
+  max-width: 1360px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+/* ── SINGLE ITEM ── */
+.offer-item {
+  background: var(--paper-100);
+  border: 1px solid var(--edge-cool);
+  border-radius: 24px;
+  transition: background 250ms ease, border-color 250ms ease;
+}
+.offer-item.open {
+  background: var(--paper-200);
+  border-color: var(--edge-action);
+}
+
+/* Rows do not lift — they only change ground. The row already sits on
+   paper-100, so open / hover deepen it one rung to paper-200 (1.12:1 on white)
+   and let the hairline warm to the sky edge. */
+@media (hover: hover) {
+  .offer-item:not(.open):hover {
+    background: var(--paper-200);
+    border-color: var(--edge-action);
+  }
+}
+
+/* ── HEADER ROW ── */
+.offer-header {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  align-items: center;
+  gap: 32px;
+  padding: 28px 36px;
+  cursor: pointer;
+}
+
+/* LEFT: icon + title */
+.offer-left {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.offer-icon {
+  width: 56px; height: 56px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent-ink);
+}
+.offer-icon svg {
+  width: 28px; height: 28px;
+  display: block;
+}
+.offer-icon img {
+  width: 100%; height: 100%;
+  object-fit: contain;
+  /* tint to match brand color */
+  filter: sepia(1) saturate(2.4) hue-rotate(155deg) brightness(0.62);
+}
+.offer-title {
+  font-size: clamp(22px, 2.2vw, 32px);
+  font-weight: 700;
+  color: var(--text-dark);
+  margin: 0;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+/* CENTER: desc + button */
+.offer-center {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  align-items: flex-start;
+}
+.offer-desc {
+  font-size: 14px;
+  color: var(--text-muted);
+  line-height: 1.75;
+  margin: 0;
+}
+.offer-detail-btn {
+  display: inline-block;
+  padding: 9px 22px;
+  border: 1px solid var(--accent-ink);
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent-ink);
+  background: var(--paper-50);
+  text-decoration: none;
+  transition: background 220ms, color 220ms;
+  white-space: nowrap;
+}
+.offer-detail-btn:hover {
+  background: var(--accent-ink);
+  color: var(--white);
+}
+
+/* TOGGLE BUTTON */
+.offer-toggle {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: var(--white);
+  border: 1px solid rgba(10, 31, 51, 0.15);
+  cursor: pointer;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 220ms, border-color 220ms;
+  position: relative;
+}
+.offer-toggle:hover {
+  background: var(--accent-ink);
+  border-color: var(--accent-ink);
+}
+.offer-toggle:hover .toggle-h,
+.offer-toggle:hover .toggle-v {
+  background: var(--white);
+}
+.toggle-h, .toggle-v {
+  position: absolute;
+  background: var(--gold-primary);
+  border-radius: 2px;
+  transition: transform 300ms ease, opacity 300ms ease, background 220ms;
+}
+.toggle-h { width: 14px; height: 2px; }
+.toggle-v { width: 2px;  height: 14px; }
+
+.offer-item.open .toggle-v {
+  transform: rotate(90deg);
+  opacity: 0;
+}
+.offer-item.open .offer-toggle {
+  background: var(--accent-ink);
+  border-color: var(--accent-ink);
+}
+.offer-item.open .offer-toggle .toggle-h,
+.offer-item.open .offer-toggle .toggle-v {
+  background: var(--white);
+}
+
+/* ── EXPANDABLE IMAGES ── */
+.offer-images {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 480ms cubic-bezier(0.4, 0, 0.2, 1);
+  border-radius: 0 0 24px 24px;
+  overflow: hidden;
+}
+.offer-item.open .offer-images {
+  grid-template-rows: 1fr;
+}
+.offer-images-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+.offer-images-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 12px;
+  padding: 0 36px 28px;
+}
+.offer-img-wrap {
+  overflow: hidden;
+  border-radius: 14px;
+  aspect-ratio: 16/9;
+}
+.offer-img-wrap img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 250ms ease;
+}
+.offer-item.open .offer-img-wrap img {
+  transform: scale(1.03);
+}
+@media (hover: hover) {
+  .offer-item:hover .offer-img-wrap img { transform: scale(1.03); }
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 1024px) {
+  .offers-list { padding: 0 24px; }
+  .offer-header { padding: 24px 28px; gap: 24px; }
+  .offer-images-grid { padding: 0 28px 24px; }
+  .offer-title { white-space: normal; }
+}
+@media (max-width: 768px) {
+  .offers-list { padding: 0 16px; gap: 12px; }
+  .offer-header {
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto auto;
+    padding: 20px 20px;
+    gap: 14px;
+  }
+  .offer-left   { grid-column: 1; grid-row: 1; }
+  .offer-toggle { grid-column: 2; grid-row: 1; align-self: start; }
+  .offer-center { grid-column: 1 / -1; grid-row: 2; }
+  .offer-images-grid {
+    grid-template-columns: 1fr 1fr;
+    padding: 0 20px 20px;
+    gap: 8px;
+  }
+  .offer-images-grid .offer-img-wrap:last-child { display: none; }
+  .offer-title { font-size: 18px; }
+}
+@media (max-width: 480px) {
+  .offers-section { padding: 48px 0; }
+  .offer-images-grid {
+    grid-template-columns: 1fr;
+    padding: 0 16px 16px;
+  }
+  .offer-images-grid .offer-img-wrap:not(:first-child) { display: none; }
+}
+
+/* ---- Reduced motion: the image settle is off, the ground change stays ---- */
+@media (prefers-reduced-motion: reduce) {
+  .offer-item,
+  .offer-img-wrap img { transition: none; }
+  .offer-item:hover .offer-img-wrap img { transform: none; }
+}

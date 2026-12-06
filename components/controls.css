@@ -1,0 +1,375 @@
+/* ==========================================================================
+   MAWJA — controls
+   Primary CTA (approved spec §5), secondary, on-dark, disabled, text link,
+   status badges, form fields, price with the SAR symbol.
+   Shadow budget: TWO box-shadow declarations — one on .btn (rest/press
+   slots), one on the focused field (the approved state halo).
+   ========================================================================== */
+
+/* --- button shell --------------------------------------------------------- */
+
+.btn {
+  --btn-shadow-a: var(--shadow-none);
+  --btn-shadow-b: var(--shadow-none);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+
+  min-block-size: var(--control-h); /* 44px */
+  min-inline-size: var(--control-min-w); /* the label never wraps */
+  padding-block: var(--sp-2);
+  padding-inline: var(--sp-5);
+
+  font-family: inherit;
+  font-size: var(--fs-body);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-ui);
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+
+  border: var(--hairline) solid transparent;
+  border-radius: var(--r-control); /* the only control radius — never a pill */
+  background-color: transparent;
+  color: var(--text);
+  cursor: pointer;
+
+  -webkit-appearance: none;
+  appearance: none;
+
+  transition:
+    border-color var(--dur-edge) var(--ease-out),
+    transform var(--dur-press) var(--ease-out),
+    box-shadow var(--dur-press) var(--ease-out);
+
+  box-shadow: var(--btn-shadow-a), var(--btn-shadow-b);
+}
+
+/* Pressing accelerates into the surface; releasing settles with ease-out. */
+.btn:active,
+.btn.is-active {
+  transition-timing-function: var(--ease-in);
+}
+
+/* Static focus state for the review gallery, so the ring can be inspected
+   without a keyboard. Same geometry as :focus-visible. */
+.btn.is-focus {
+  outline: var(--ring-width) solid var(--focus-ring);
+  outline-offset: var(--offset-3);
+}
+
+/* --- primary CTA ---------------------------------------------------------- */
+/* 174deg, three stops: 600 at the top, 700 at a 52% mid, 900 at the bottom.
+   The bottom stop was deepened from 800 to 900 — at 1x the old last stop sat
+   too close to the mid and the surface read flat. Depth is light, not a
+   lighter fill. Hover sharpens the rim and catches a 1px highlight on the
+   top edge; the fill never lightens. */
+
+.btn--primary {
+  --btn-shadow-a: var(--shadow-inset-top);
+  --btn-shadow-b: var(--shadow-inset-bottom);
+
+  min-block-size: var(--control-h-cta); /* 46px */
+  min-inline-size: var(--cta-min-w); /* 200px */
+  color: var(--text-inverse);
+  border-color: var(--cta-rim);
+  background-color: var(--cta-bot);
+  background-image: linear-gradient(
+    var(--cta-angle),
+    var(--cta-top) 0%,
+    var(--cta-mid) var(--cta-mid-stop),
+    var(--cta-bot) 100%
+  );
+}
+
+.btn--primary:hover,
+.btn--primary.is-hover {
+  border-color: var(--cta-rim-hover);
+  border-block-start-color: var(--cta-rim-light);
+}
+
+/* Concave press: the stop order flips, so the light pools at the bottom.
+   The swap is instant by design — gradients do not interpolate. */
+.btn--primary:active,
+.btn--primary.is-active {
+  --btn-shadow-a: var(--shadow-inset-press);
+  --btn-shadow-b: var(--shadow-none);
+
+  background-image: linear-gradient(
+    var(--cta-angle),
+    var(--cta-press-top) 0%,
+    var(--cta-press-mid) var(--cta-mid-stop),
+    var(--cta-press-bot) 100%
+  );
+  transform: translateY(1px);
+}
+
+/* --- secondary ------------------------------------------------------------ */
+/* White fill, visible outline (3.82:1). Never adjacent to the primary CTA at
+   the same weight. */
+
+.btn--secondary {
+  background-color: var(--surface);
+  color: var(--text);
+  border-color: var(--edge-strong);
+}
+
+.btn--secondary:hover,
+.btn--secondary.is-hover {
+  background-color: var(--surface-alt);
+  border-color: var(--text);
+}
+
+.btn--secondary:active,
+.btn--secondary.is-active {
+  background-color: var(--surface-sunken);
+  transform: translateY(1px);
+}
+
+/* --- on dark -------------------------------------------------------------- */
+/* Translucent rim, no glass: the fill stays a solid token so it never depends
+   on what sits behind it. */
+
+.btn--on-dark {
+  background-color: transparent;
+  color: var(--text-inverse);
+  border-color: var(--rim-inverse);
+}
+
+.btn--on-dark:hover,
+.btn--on-dark.is-hover {
+  background-color: var(--navy-800);
+  border-color: var(--rim-inverse);
+}
+
+.btn--on-dark:active,
+.btn--on-dark.is-active {
+  background-color: var(--navy-950);
+  transform: translateY(1px);
+}
+
+/* A navy ring cannot exist on a navy panel (1.05:1). The inverse context
+   gets the inverse ring — 16.71:1 — and keeps the same 2px / 3px geometry. */
+.btn--on-dark:focus-visible,
+.btn--on-dark.is-focus {
+  outline-color: var(--text-inverse);
+}
+
+/* --- disabled ------------------------------------------------------------- */
+/* Tinted, not faded: the label stays readable (4.64:1) and no opacity
+   multiplies through the rim. */
+
+.btn[disabled],
+.btn.is-disabled,
+.btn--disabled {
+  --btn-shadow-a: var(--shadow-none);
+  --btn-shadow-b: var(--shadow-none);
+
+  background-color: var(--surface-sunken);
+  background-image: none;
+  color: var(--text-muted);
+  border-color: var(--edge);
+  cursor: not-allowed;
+  transform: none;
+  transition: none;
+}
+
+/* Scoped, not a fork: on a deep panel the light disabled tint becomes the
+   brightest object on screen, so a disabled control would outshout the live
+   ones. Inside an on-dark context the same component goes dark instead —
+   navy-950 fill, navy-300 label (8.95:1 — readable, but a clear step under
+   the 14.31:1 of an enabled white label), rim at 14%. Declared after the
+   generic rule so it wins the tie. */
+
+.btn--on-dark[disabled],
+.btn--on-dark.is-disabled,
+.btn--on-dark.btn--disabled {
+  background-color: var(--navy-950);
+  color: var(--navy-300);
+  border-color: var(--rim-inverse-muted);
+}
+
+/* --- text link ------------------------------------------------------------ */
+/* Underline 1px at 35%, full on hover. Colour and decoration only — nothing
+   here moves, so no line of text is ever re-laid-out under the pointer. */
+
+.link {
+  color: var(--link);
+  font-weight: var(--fw-medium);
+  text-decoration-line: underline;
+  text-decoration-thickness: var(--hairline);
+  text-decoration-color: var(--link-rule);
+  text-underline-offset: var(--offset-3);
+  transition:
+    color var(--dur-edge) var(--ease-out),
+    text-decoration-color var(--dur-edge) var(--ease-out);
+}
+
+.link:hover,
+.link.is-hover {
+  color: var(--link-hover);
+  text-decoration-color: currentColor;
+}
+
+/* --- status badge --------------------------------------------------------- */
+/* The word carries the status. No dot, no pill: 8px radius and a real 1px
+   edge measured at >=3:1 against its own tint. */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+
+  padding-block: var(--sp-1);
+  padding-inline: var(--sp-3);
+
+  font-size: var(--fs-small);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-ui);
+  white-space: nowrap;
+
+  border: var(--hairline) solid;
+  border-radius: var(--r-control);
+}
+
+.badge--open {
+  background-color: var(--open-tint);
+  border-color: var(--open-edge);
+  color: var(--open-ink);
+}
+
+.badge--soon {
+  background-color: var(--soon-tint);
+  border-color: var(--soon-edge);
+  color: var(--soon-ink);
+}
+
+.badge--closed {
+  background-color: var(--closed-tint);
+  border-color: var(--closed-edge);
+  color: var(--closed-ink);
+}
+
+/* --- fields --------------------------------------------------------------- */
+/* Label above, 48px field, helper under. Error is word-carried too.
+   The owner preferred the v0 feel: a soft 1.5px edge that firms up on hover
+   and a 2px sky edge with a soft halo on focus, in addition to the navy ring.
+   The halo is the one approved state shadow — a state on one control, never a
+   container.
+   Field focus is the single place the system drops the navy ring: the 2px
+   action-600 border plus the 4px halo is the indicator here, which also
+   removes the ring/halo overlap. Everywhere else keeps the navy ring. */
+
+.field {
+  display: grid;
+  gap: var(--sp-2);
+}
+
+.field__label {
+  font-size: var(--fs-small);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-ui);
+  color: var(--text);
+}
+
+.field__box {
+  position: relative;
+  display: block;
+}
+
+.field__icon {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: var(--sp-4);
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.field__input {
+  inline-size: 100%;
+  min-block-size: var(--field-h);
+  padding-block: var(--sp-2);
+  padding-inline: var(--sp-5);
+
+  font-size: var(--fs-body);
+  line-height: var(--lh-ui);
+  color: var(--text);
+  background-color: var(--surface);
+
+  border: var(--stroke-field) solid var(--edge-field);
+  border-radius: var(--r-control);
+
+  transition: border-color var(--dur-edge) var(--ease-out);
+}
+
+/* Room for the leading glyph, on the correct edge in either direction. */
+.field__box .field__input {
+  padding-inline-start: calc(var(--sp-5) + var(--icon) + var(--sp-2));
+}
+
+.field__input::placeholder {
+  color: var(--text-muted);
+}
+
+.field__input:hover {
+  border-color: var(--edge-field-hover);
+}
+
+/* Ring-free on purpose: 2px action-600 edge + the halo. box-sizing keeps the
+   outer height at 48px, so only the inner text box gives up half a pixel. */
+.field__input:focus-visible {
+  outline: none;
+  border-width: var(--ring-width);
+  border-color: var(--edge-field-focus);
+  box-shadow: var(--shadow-field-halo);
+}
+
+.field__help {
+  font-size: var(--fs-small);
+  line-height: var(--lh-ui);
+  color: var(--text-muted);
+}
+
+.field__error {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-1);
+  font-size: var(--fs-small);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-ui);
+  color: var(--alert-ink);
+}
+
+.field__error .icon {
+  color: var(--alert-edge);
+  margin-block-start: 0.1em;
+}
+
+.field--invalid .field__input {
+  background-color: var(--alert-tint);
+  border-color: var(--alert-edge);
+}
+
+/* --- price ---------------------------------------------------------------- */
+/* Tabular numerals followed by the official Riyal symbol as an inline SVG.
+   The number sits in a bdi, so an Arabic sentence around it can never swap
+   the digits and the symbol. */
+
+.price {
+  display: inline-block;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+  white-space: nowrap;
+}
+
+.price__sar {
+  display: inline-block;
+  inline-size: 0.9em; /* the mark is taller than wide — never squared */
+  block-size: 1em;
+  vertical-align: -0.14em;
+  margin-inline-start: 0.22em;
+  fill: currentColor;
+}

@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ورشة قراءة حركة السعر — موجة</title>
+    <meta
+      name="description"
+      content="ورشة قراءة حركة السعر: أربع جلسات مباشرة في قراءة الشمعة والمناطق والذهب والأوبشن الأمريكي وإدارة المخاطر، مع خطة مكتوبة قبل الدخول. تعليم، لا توصيات."
+    />
+
+    <!-- Google Fonts: IBM Plex Sans Arabic + IBM Plex Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="assets/logo/refine-c.svg" />
+
+    <!-- Font Awesome 6 -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+
+    <!-- Animate.css -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"
+    />
+
+    <!-- Project CSS -->
+    <link rel="stylesheet" href="css/main.css?v=23" />
+    <link rel="stylesheet" href="css/header.css?v=23" />
+    <link rel="stylesheet" href="css/footer.css?v=23" />
+
+    <!-- Workshop detail — shell, then one file per band -->
+    <link rel="stylesheet" href="css/workshop-page.css?v=23" />
+    <link rel="stylesheet" href="css/workshop-hero.css?v=23" />
+    <link rel="stylesheet" href="css/workshop-program.css?v=23" />
+    <link rel="stylesheet" href="css/workshop-outcomes.css?v=23" />
+    <link rel="stylesheet" href="css/workshop-faq.css?v=23" />
+
+    <!-- MAWJA identity layer: loaded last, colour + type only -->
+    <link rel="stylesheet" href="css/identity.css?v=23" />
+  </head>
+  <body>
+    <!-- HEADER -->
+    <div id="slot-header"></div>
+
+    <main class="wk-page">
+      <!-- Two zones: main column at the inline-start (right in RTL), sticky
+           sidebar at the inline-end. The hero slot is display:contents, so its
+           two children join this grid directly and the sidebar can stick
+           through every section. Below 1024 the grid is one column, and the
+           sidebar falls naturally between the hero and the program. -->
+      <div class="wk-shell">
+        <div id="slot-workshop-hero" class="wk-slot wk-slot--hero"></div>
+        <div id="slot-workshop-program" class="wk-slot wk-slot--program"></div>
+        <div id="slot-workshop-outcomes" class="wk-slot wk-slot--outcomes"></div>
+        <div id="slot-workshop-faq" class="wk-slot wk-slot--faq"></div>
+      </div>
+
+      <!-- SEPARATOR — one rule inside the content measure, a pause before the
+           closing band, not a section of its own. -->
+      <div class="wk-sep" role="separator" aria-hidden="true"></div>
+
+      <!-- CLOSING — full-bleed deep band, outside the two-zone shell -->
+      <section class="wc-band" aria-labelledby="wc-title">
+        <div class="wc-inner">
+          <p class="wc-eyebrow">التسجيل</p>
+          <h2 class="wc-title" id="wc-title">سجّل مقعدك</h2>
+          <p class="wc-lead">مقاعد الورشة ستة. التسجيل مفتوح، والسعر يشمل الجلسات الأربع.</p>
+
+          <ul class="wc-facts" role="list">
+            <li class="wc-fact">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <rect x="3" y="5" width="18" height="15" rx="2"/>
+                <path d="M8 3v4M16 3v4M3 10h18"/>
+              </svg>
+              <bdi class="wc-fact-value">12 ديسمبر</bdi>
+            </li>
+            <li class="wc-fact">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <circle cx="12" cy="12" r="9"/>
+                <path d="M12 7.5V12l3 2"/>
+              </svg>
+              <bdi class="wc-fact-value">8:00 م مكة</bdi>
+            </li>
+            <li class="wc-fact">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <circle cx="9" cy="8" r="3.5"/>
+                <path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/>
+                <path d="M16.5 4.7a3.6 3.6 0 0 1 0 6.9"/>
+                <path d="M18.8 14.4c1.8.8 2.7 2.6 2.7 5.6"/>
+              </svg>
+              <bdi class="wc-fact-value">6 مقاعد</bdi>
+            </li>
+            <li class="wc-fact">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z"/>
+                <path d="M7.5 7.5h.01"/>
+              </svg>
+              <bdi class="wc-fact-value">1,000 ريال</bdi>
+            </li>
+          </ul>
+
+          <a class="btn-cta wc-cta" href="index.html#booking" data-placeholder="registration-url">سجّل مقعدك</a>
+          <p class="wc-fineprint">بتوقيت مكة · الأسعار بالريال السعودي</p>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <div id="slot-footer"></div>
+
+    <!-- Libraries -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/wow/1.1.2/wow.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <!-- Section Loader -->
+    <script src="js/main.js?v=23"></script>
+
+    <!-- Copy workshop link. Delegated, so it survives the section loader's
+         injection; the section files stay script-free. Clipboard first, then
+         execCommand, then a selected field the reader can copy by hand. -->
+    <script>
+      (function () {
+        'use strict';
+
+        function feedback(btn, ok) {
+          var label = btn.querySelector('.wh-copy-text');
+          var status = btn.parentNode.querySelector('[role="status"]');
+          btn.setAttribute('data-copied', ok ? 'true' : 'false');
+          if (label) label.textContent = ok ? 'تم النسخ' : 'انسخ الرابط يدويًا';
+          if (status) status.textContent = ok ? 'تم نسخ رابط الورشة' : 'تعذّر النسخ التلقائي؛ الرابط محدد في الحقل';
+          window.setTimeout(function () {
+            btn.setAttribute('data-copied', 'false');
+            if (label) label.textContent = 'انسخ رابط الورشة';
+            if (status) status.textContent = '';
+          }, 2000);
+        }
+
+        function selectFallback(btn) {
+          var row = btn.parentNode;
+          var field = row.querySelector('.wk-copy-field');
+          if (!field) {
+            field = document.createElement('input');
+            field.className = 'wk-copy-field';
+            field.type = 'text';
+            field.readOnly = true;
+            field.dir = 'ltr';
+            field.setAttribute('aria-label', 'رابط الورشة');
+            row.appendChild(field);
+          }
+          field.value = window.location.href;
+          field.hidden = false;
+          field.focus();
+          field.select();
+        }
+
+        document.addEventListener('click', function (event) {
+          var btn = event.target.closest('[data-copy-link]');
+          if (!btn) return;
+          var url = window.location.href;
+
+          function fallback() {
+            selectFallback(btn);
+            try {
+              if (document.execCommand('copy')) { feedback(btn, true); return; }
+            } catch (e) { /* manual copy is the last resort */ }
+            feedback(btn, false);
+          }
+
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(function () { feedback(btn, true); }, fallback);
+          } else {
+            fallback();
+          }
+        });
+      }());
+    </script>
+  </body>
+</html>

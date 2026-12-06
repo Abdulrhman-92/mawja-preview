@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MAWJA — Workshops</title>
+    <meta
+      name="description"
+      content="MAWJA's live workshops in Arabic: the Price Action Reading Workshop is open for registration, and the next course is announced here and on Discord."
+    />
+
+    <!-- Google Fonts: IBM Plex Sans Arabic + IBM Plex Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="assets/logo/refine-c.svg" />
+
+    <!-- Font Awesome 6 -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+
+    <!-- Animate.css -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"
+    />
+
+    <!-- Project CSS — one level up: the same files the Arabic pages load -->
+    <link rel="stylesheet" href="css/main.css?v=23" />
+    <link rel="stylesheet" href="css/header.css?v=23" />
+    <link rel="stylesheet" href="css/hero.css?v=23" />
+    <link rel="stylesheet" href="css/about.css?v=23" />
+    <link rel="stylesheet" href="css/services.css?v=23" />
+    <link rel="stylesheet" href="css/why-choose.css?v=23" />
+    <link rel="stylesheet" href="css/why-us.css?v=23" />
+    <link rel="stylesheet" href="css/offers.css?v=23" />
+    <link rel="stylesheet" href="css/booking.css?v=23" />
+    <link rel="stylesheet" href="css/faq.css?v=23" />
+    <link rel="stylesheet" href="css/footer.css?v=23" />
+
+    <!-- Workshops page sections -->
+    <link rel="stylesheet" href="css/workshops-hero.css?v=23" />
+    <link rel="stylesheet" href="css/workshops-grid.css?v=23" />
+
+    <!-- MAWJA identity layer: colour + type only -->
+    <link rel="stylesheet" href="css/identity.css?v=23" />
+
+    <!-- English direction layer: last, so it wins over the RTL rules -->
+    <link rel="stylesheet" href="css/ltr.css?v=23" />
+  </head>
+  <body>
+    <!-- HEADER -->
+    <div id="slot-header"></div>
+
+    <!-- WORKSHOPS HERO
+         Loader entry (js/main-en.js): slot-workshops-hero →
+         sections-en/workshops-hero/workshops-hero.html -->
+    <div id="slot-workshops-hero"></div>
+
+    <!-- WORKSHOPS GRID
+         Loader entry (js/main-en.js): slot-workshops-grid →
+         sections-en/workshops-grid/workshops-grid.html -->
+    <div id="slot-workshops-grid"></div>
+
+    <!-- FOOTER -->
+    <div id="slot-footer"></div>
+
+    <!-- Libraries -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/wow/1.1.2/wow.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <!-- Section loader (English paths) -->
+    <script src="js/main-en.js?v=23"></script>
+  </body>
+</html>

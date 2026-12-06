@@ -1,0 +1,66 @@
+<!-- ==================== CONTACT PAGE ====================
+     One paper-100 band. The registration form is the home #booking form copied
+     verbatim (same fields, same submit label, same data-placeholder markers);
+     the home section is untouched. From 1024 the facts panel sits beside it,
+     below it before that. No map, no phone. -->
+<section class="ctp-section" aria-labelledby="ctp-title">
+  <div class="ctp-inner">
+
+    <p class="ctp-label">قنوات التواصل</p>
+    <h1 class="ctp-title" id="ctp-title">تواصل</h1>
+    <p class="ctp-lead">سؤال عن الورشة أو عن التسجيل؟ اكتب لنا.</p>
+
+    <div class="ctp-grid">
+
+      <div class="ctp-form-col">
+        <form class="ctp-form booking-form" dir="rtl" novalidate onsubmit="return false;">
+          <div class="booking-fields">
+
+            <div class="booking-field booking-field--full">
+              <input type="text" name="name" placeholder="الاسم" aria-label="الاسم" required>
+            </div>
+            <div class="booking-field">
+              <input type="email" name="email" placeholder="البريد الإلكتروني" aria-label="البريد الإلكتروني" required>
+            </div>
+            <div class="booking-field">
+              <input type="tel" name="whatsapp" placeholder="واتساب (اختياري)" aria-label="رقم واتساب — اختياري">
+            </div>
+            <div class="booking-field booking-field--full">
+              <textarea name="note" rows="3" placeholder="ملاحظة" aria-label="ملاحظة"></textarea>
+            </div>
+
+          </div>
+
+          <button type="submit" class="booking-btn">أرسل طلب التسجيل</button>
+
+          <p class="booking-note">
+            الدفع عبر رابط منفصل —
+            <a href="index.html#booking" data-placeholder="registration-url">يصلك بعد تأكيد الطلب</a>
+          </p>
+        </form>
+      </div>
+
+      <aside class="ctp-facts wow animate__animated animate__fadeInUp" aria-label="بيانات التواصل">
+        <div class="ctp-fact">
+          <p class="ctp-fact-label">البريد</p>
+          <p class="ctp-fact-value">
+            <a href="mailto:name@mawjaacademy.com" data-placeholder="official-email" dir="ltr">name@mawjaacademy.com</a>
+          </p>
+        </div>
+
+        <div class="ctp-fact">
+          <p class="ctp-fact-label">وقت الرد</p>
+          <p class="ctp-fact-value" data-placeholder="policy">خلال يوم عمل</p>
+        </div>
+
+        <div class="ctp-fact">
+          <p class="ctp-fact-label">ديسكورد</p>
+          <p class="ctp-fact-value">
+            <a href="index.html#booking" data-placeholder="discord-invite">مجتمع ديسكورد</a>
+          </p>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+</section>

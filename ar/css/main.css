@@ -1,0 +1,98 @@
+/* =============================================================
+   main.css — مركز بروفايل الطبي
+   المشترك فقط: variables + base reset + keyframes + floating buttons
+   ============================================================= */
+
+/* ===================== CSS VARIABLES ===================== */
+:root {
+  /* Page base is paper. The alternate band is one step of the cool ramp, not a
+     warm one: the owner rejected the cream room, so the page is white with a
+     near-white cool band, and the deep navy stays for the hero / cta / footer. */
+  --bg-base:      #FFFFFF;
+  --bg-warm:      #F5F8FA;   /* legacy name, cool value — the alternate band */
+  --gold-primary: #0E7CA8;
+  --gold-dark:    #0A5F84;
+  --gold-light:   #D6ECF7;
+  --white:        #FFFFFF;
+  --text-dark:    #0B1B28;
+  --text-muted:   #5A6F80;
+  --section-dark: #071A2B;
+
+  /* The one rhythm hairline. 1.18:1 on white, 1.11:1 on #F5F8FA, 1.05:1 on
+     #EDF3F7 — a card's fill sits at 1.07:1 on its band, so the hairline is what
+     carries the object edge over the 1.1:1 floor. Exact value, not a mix: the
+     owner's brief names it, so it must not drift with the ramp. */
+  --edge-cool:    #E6EDF2;
+  --edge-action:  color-mix(in srgb, var(--action-600) 40%, transparent);
+
+  /* Chart-paper grid used by #services and #why-choose only: sky at 3.5%.
+     It is a token so the section files never restate a colour literal. */
+  --gridline:     rgba(14, 124, 168, 0.035);
+}
+
+/* ===================== BASE RESET ===================== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font-ar);
+  background: var(--bg-base);
+  color: var(--text-dark);
+  direction: rtl;
+}
+
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+.wow { visibility: hidden; }
+
+/* ===================== BANDS — FULL-BLEED BY CONSTRUCTION =====================
+   A band is the section element itself. Its ground runs edge to edge of the
+   viewport; only what sits inside it is constrained. So a band may never carry
+   a lateral margin, a max-width or a radius — those belong to the content
+   wrapper (.about-container, .services-container, .faq-inner, …), which is
+   where the page's gutters live.
+
+   `width: 100vw` is banned everywhere: it is measured with the scrollbar
+   included and opens 15px of horizontal scroll. A band is a block in normal
+   flow, so `width: 100%` already reaches both edges, and the row below is the
+   check that proves it (section.getBoundingClientRect().left === 0,
+   .right === innerWidth, document.scrollWidth === document.clientWidth). */
+.about-section,
+.services-section,
+.offers-section,
+.why-choose-section,
+.wu-section,
+.faq-section,
+.booking-section {
+  width: 100%;
+  max-width: none;
+  margin-inline: 0;
+  border-radius: 0;
+  background-clip: border-box;
+}
+
+/* ===================== SHARED KEYFRAMES ===================== */
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.5; transform: scale(1.4); }
+}
+
+@keyframes infiniterotate {
+  0%   { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* ===================== FLOATING ACTION BUTTONS ===================== */
+.floating-btns {
+  position: fixed; left: 24px; bottom: 24px; z-index: 998;
+  display: flex; flex-direction: column; gap: 12px;
+}
+.float-btn {
+  width: 50px; height: 50px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px; color: var(--white);
+  box-shadow: var(--shadow-float);
+  transition: transform 200ms ease, box-shadow 200ms ease;
+}
+.float-btn:hover { transform: scale(1.1); box-shadow: 0 6px 20px rgba(10,31,51,0.25); }
+.float-btn.whatsapp { background: var(--brand-whatsapp); }
+.float-btn.phone    { background: var(--gold-primary); }

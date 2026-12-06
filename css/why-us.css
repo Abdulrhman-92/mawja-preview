@@ -1,0 +1,240 @@
+/* ===================== WHY US =====================
+   Rhythm position 7 — WHITE band. Cards are #F5F8FA (identity.css maps the
+   retired warm names to the cool ramp), each held by the #E6EDF2 --edge-cool
+   hairline. No shadows: the plate and the quote cards sit flat on the band. */
+.wu-section {
+  padding: 80px 24px;
+  background: var(--paper-50);
+}
+.wu-inner { max-width: 1360px; margin: 0 auto; }
+
+.wu-header { margin-bottom: 48px; }
+.wu-label {
+  display: block; font-size: 12px; font-weight: 600;
+  color: var(--accent-ink); letter-spacing: 0.08em;
+  text-transform: uppercase; margin-bottom: 12px;
+}
+.wu-heading {
+  font-size: clamp(28px, 4vw, 48px); font-weight: 700;
+  color: var(--text-dark); line-height: 1.3; margin: 0;
+}
+
+/* ══ TWO COLUMNS — one job each ══
+   58 / 42. The plate shows what changes between the two sessions; the feed
+   carries what people said about it. Nothing else lives here: the live hour,
+   the tool list and the 4 / 12 h facts already sit in the hero ridge and in
+   «ماذا تشمل», which is what made the old three-column bento read as a mixed
+   bag. `direction: ltr` keeps the plate left and the feed right in both
+   locales; every child flips back to rtl. */
+.wu-bento {
+  display: grid;
+  grid-template-columns: 1.38fr 1fr;   /* 58 / 42 */
+  gap: 16px;
+  align-items: start;
+  direction: ltr;
+}
+.wu-bento * { direction: rtl; }
+
+.wu-col { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+
+/* ══ BEFORE / AFTER ══
+   38vw at 1440 lands on 547 — inside the 520–560 target, so the plate stands as
+   tall as the feed beside it instead of reading squat. Below 1024 the pair
+   stacks and the plate goes back to a ratio. */
+.wu-ba-card {
+  position: relative; border-radius: 24px; overflow: hidden;
+  border: 6px solid var(--navy-900);
+  height: clamp(480px, 38vw, 560px);
+  cursor: ew-resize; user-select: none; -webkit-user-select: none;
+  /* The plate owns the horizontal gesture. Declaring only pan-y tells the
+     browser a vertical swipe here is still the page's, while a horizontal one
+     is ours — so iOS stops starting a scroll under the divider. The touchmove
+     handler reinforces it, and only once the gesture has gone horizontal. */
+  touch-action: pan-y;
+}
+.wu-ba-layer { position: absolute; inset: 0; }
+.wu-ba-layer img {
+  width: 100%; height: 100%;
+  object-fit: cover; object-position: top center;
+  display: block; pointer-events: none;
+}
+.wu-ba-before { z-index: 1; }
+.wu-ba-after  { z-index: 2; clip-path: inset(0 50% 0 0); }
+
+.wu-ba-divider {
+  position: absolute; top: 0; bottom: 0; left: 50%;
+  transform: translateX(-50%);
+  width: 2px; background: rgba(255,255,255,0.9);
+  z-index: 3; pointer-events: none;
+}
+.wu-ba-handle {
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 40px; height: 40px;
+  background: var(--white); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; gap: 3px;
+  box-shadow: 0 4px 18px rgba(10,31,51,0.22);
+  color: var(--text-dark); font-size: 9px;
+}
+.wu-ba-tag {
+  position: absolute; top: 14px; z-index: 4;
+  background: rgba(255,255,255,0.88); color: var(--text-dark);
+  font-size: 11px; font-weight: 700; padding: 4px 13px; border-radius: 50px;
+  letter-spacing: 0.04em; backdrop-filter: blur(4px);
+}
+.wu-ba-tag-l { left: 14px; }
+.wu-ba-tag-r { right: 14px; }
+/* Meta only — the section's h2 already carries the sentence, so the scrim is
+   just tall enough to hold one line instead of two. */
+.wu-ba-caption {
+  position: absolute; bottom: 0; left: 0; right: 0; z-index: 4;
+  padding: 56px 18px 18px;
+  background: linear-gradient(to top, rgba(10,31,51,0.96) 0%, rgba(10,31,51,0.94) 55%, rgba(10,31,51,0) 100%);
+}
+.wu-ba-meta { display: flex; align-items: center; gap: 8px; font-size: 12px; color: rgba(255,255,255,0.85); }
+.wu-ba-meta i { margin-left: 4px; }
+.wu-dot { width: 3px; height: 3px; background: rgba(255,255,255,0.6); border-radius: 50%; }
+
+/* ══ TESTIMONIALS — one vertical feed, nothing pinned ══
+   The feed is the owner's reference behaviour: a single column of quotes
+   inside a fixed-height viewport, travelling upward like a chat. It is the one
+   approved exception to the "no looping motion" rule, and it is CSS only —
+   translateY, 38s linear, paused on hover and on focus-within, and switched
+   off entirely under prefers-reduced-motion. */
+.wu-quotes {
+  display: flex; flex-direction: column;
+  min-width: 0;
+  direction: rtl;
+}
+
+.wu-quotes-head {
+  padding-bottom: 16px; margin-bottom: 20px;
+  border-bottom: 1px solid var(--edge-cool);
+}
+.wu-quote-title {
+  font-size: 20px; font-weight: 700; color: var(--text-dark);
+  margin: 0; line-height: 1.4;
+}
+/* One notice for the whole set — never echoed inside a card */
+.wu-feed-notice {
+  font-size: 13px; color: var(--text-muted);
+  line-height: 1.6; margin: 0 0 12px;
+}
+
+/* Every card is the same figure: quote, then name + city + what they trade,
+   one alignment (start), one padding, one type scale. Nothing is pinned. */
+.wu-quote-by { display: flex; align-items: baseline; gap: 8px; }
+.wu-quote-by strong { font-size: 12px; font-weight: 700; color: var(--text-dark); }
+.wu-quote-by span { font-size: 11px; color: var(--text-muted); }
+
+/* Focus ring — on the wrapper, never on the clipping box: the mask fades the
+   top and bottom 40px, so a ring drawn inside it would lose its two ends. */
+.wu-feed { border-radius: 20px; }
+.wu-feed:focus-within { outline: 2px solid var(--focus-ring); outline-offset: 4px; }
+
+/* Viewport — the ONLY clipping box, and the element the keyboard focuses.
+   A fixed height keeps the column predictable instead of growing with the
+   copy; `overflow: hidden` is what turns the track into a feed. */
+.wu-feed-viewport {
+  height: clamp(380px, 42vh, 520px);
+  overflow: hidden;
+  outline: none; /* the ring is drawn on .wu-feed, outside the mask */
+  /* html { scroll-padding-top } in header.css clears the fixed header for a
+     jump to a section; this restates the same clearance on the viewport
+     itself, so landing on #wuFeed also puts the first card below the header
+     instead of behind it. */
+  scroll-margin-block-start: 104px;
+  /* mask alpha only — the colour here is luminance, never paint */
+  -webkit-mask-image: linear-gradient(to bottom,
+    rgba(0, 0, 0, 0) 0,
+    rgba(0, 0, 0, 1) 40px,
+    rgba(0, 0, 0, 1) calc(100% - 40px),
+    rgba(0, 0, 0, 0) 100%);
+  mask-image: linear-gradient(to bottom,
+    rgba(0, 0, 0, 0) 0,
+    rgba(0, 0, 0, 1) 40px,
+    rgba(0, 0, 0, 1) calc(100% - 40px),
+    rgba(0, 0, 0, 0) 100%);
+}
+
+/* The track is two identical sets stacked on the Y axis. The gap between cards
+   lives on the card's block-end margin, not in a flex `gap`, so one set's
+   height already carries its trailing gap and the duplicated track measures
+   exactly 2x one set. translateY(-50%) therefore lands on the exact pixel the
+   first set started: no gap, no jump at the wrap. */
+.wu-feed-track {
+  animation: wu-feed 38s linear infinite;
+  will-change: transform;
+}
+.wu-feed-set { display: flex; flex-direction: column; flex: 0 0 auto; }
+
+@keyframes wu-feed {
+  from { transform: translateY(0); }
+  to   { transform: translateY(-50%); }
+}
+
+/* Pause — pointer and keyboard */
+@media (hover: hover) {
+  .wu-feed:hover .wu-feed-track { animation-play-state: paused; }
+}
+.wu-feed:focus-within .wu-feed-track { animation-play-state: paused; }
+
+/* Cards — the column's width, capped at 520 */
+.wu-quote-card {
+  width: 100%;
+  max-width: 520px;
+  margin-inline: auto;
+  margin-block-end: 12px;
+  padding: 20px;
+  background: var(--paper-100);
+  border: 1px solid var(--edge-cool);
+  border-radius: 20px;
+  display: flex; flex-direction: column;
+  justify-content: space-between; gap: 16px;
+}
+.wu-quote-card blockquote { margin: 0; }
+.wu-quote-card blockquote p {
+  font-size: 14px; line-height: 1.85;
+  color: var(--text-dark); margin: 0;
+}
+.wu-quote-card .wu-quote-by {
+  flex-direction: column; align-items: flex-start; gap: 2px;
+  padding-top: 12px;
+  border-top: 1px solid var(--edge-cool);
+}
+.wu-quote-meta { font-size: 11px; color: var(--text-muted); }
+
+/* ══ RESPONSIVE ══
+   Two columns hold at 1024 and above. From 1023 down the pair stacks — plate
+   first, feed second, both full width — and the plate returns to a ratio, so a
+   phone never gets a 480px-tall picture. The feed's card is fluid (100% of its
+   column, capped at 520), so it needs no width step. */
+@media (max-width: 1023px) {
+  .wu-bento { grid-template-columns: 1fr; }
+  .wu-ba-card { height: auto; aspect-ratio: 16 / 9; }
+}
+@media (max-width: 768px) {
+  .wu-section { padding: 40px 16px; }
+  .wu-bento   { grid-template-columns: 1fr; direction: rtl; }
+  .wu-bento * { direction: rtl; }
+  .wu-ba-card { aspect-ratio: 4 / 3; }
+  .wu-feed-viewport { scroll-margin-block-start: 96px; }
+}
+/* ══ REDUCED MOTION — no loop ══
+   The feed stops being a feed: the animation is gone, the duplicate set is
+   removed so only one copy of each voice exists, and the viewport becomes an
+   ordinary column you scroll yourself, with y-snap so a quote still lands
+   whole. The mask is dropped too — fading the top and bottom of a column you
+   are reading would hide the text rather than soften an entrance. */
+@media (prefers-reduced-motion: reduce) {
+  .wu-feed-viewport {
+    overflow-y: auto; overflow-x: hidden;
+    scroll-snap-type: y mandatory;
+    -webkit-overflow-scrolling: touch;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .wu-feed-track { animation: none; transform: none; will-change: auto; }
+  .wu-feed-set--clone { display: none; }
+  .wu-quote-card { scroll-snap-align: start; }
+}

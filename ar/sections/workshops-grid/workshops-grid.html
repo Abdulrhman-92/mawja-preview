@@ -1,0 +1,136 @@
+<!-- ==========================================================================
+     MAWJA — workshops grid
+     --------------------------------------------------------------------------
+     Honesty rule: exactly one workshop is real. The live card is the visual
+     anchor (two columns and two rows at >=1024, full width at 768); the next
+     course and the Discord community are quiet cards with no invented date,
+     price or seat count.
+
+     Card anatomy: white on the paper-100 band, one hairline, 18px radius,
+     no shadow. The only repeating gesture is a 3px lift; the photograph
+     settles 1.03 inside its 16:9 crop. Both stop under reduced motion.
+     ========================================================================== -->
+<section class="ws-grid" aria-labelledby="workshops-grid-title">
+  <div class="ws-grid-inner">
+
+    <h2 class="ws-sr-only" id="workshops-grid-title">قائمة الورش</h2>
+
+    <div class="ws-grid-cards">
+
+      <!-- ============ 1 · THE LIVE WORKSHOP ============ -->
+      <article class="ws-card ws-card--live">
+        <div class="ws-card-media">
+          <img
+            src="assets/brand/chart-dark.jpg"
+            alt="شارت سعري داكن تُشرح عليه حركة السعر"
+            width="1400"
+            height="933"
+            loading="eager"
+            decoding="async"
+          />
+          <p class="ws-status">
+            <span class="ws-status-dot" aria-hidden="true"></span>
+            التسجيل مفتوح
+          </p>
+        </div>
+
+        <div class="ws-card-body">
+          <h3 class="ws-card-title">ورشة قراءة حركة السعر</h3>
+
+          <dl class="ws-facts">
+            <div class="ws-fact">
+              <dt>التاريخ</dt>
+              <dd>12 ديسمبر</dd>
+            </div>
+            <div class="ws-fact">
+              <dt>الوقت</dt>
+              <dd>8:00 م مكة</dd>
+            </div>
+            <div class="ws-fact">
+              <dt>المستوى</dt>
+              <dd>مبتدئ</dd>
+            </div>
+            <div class="ws-fact">
+              <dt>المدة</dt>
+              <dd>12 ساعة / 4 جلسات</dd>
+            </div>
+          </dl>
+
+          <div class="ws-card-foot">
+            <p class="ws-price">
+              <span class="ws-price-label">السعر</span>
+              <span class="ws-price-value">
+                <bdi dir="ltr">1,000</bdi>
+                <svg
+                  class="ws-sar"
+                  viewBox="0 0 1124.14 1256.39"
+                  role="img"
+                  aria-label="ريال سعودي"
+                  focusable="false"
+                >
+                  <path d="M699.62,1113.02h0c-20.06,44.48-33.32,92.75-38.4,143.37l424.51-90.24c20.06-44.47,33.31-92.75,38.4-143.37l-424.51,90.24Z" />
+                  <path d="M1085.73,895.8c20.06-44.47,33.32-92.75,38.4-143.37l-330.68,70.33v-135.2l292.27-62.11c20.06-44.47,33.32-92.75,38.4-143.37l-330.68,70.27V66.13c-50.67,28.45-95.67,66.32-132.25,110.99v403.35l-132.25,28.11V0c-50.67,28.44-95.67,66.32-132.25,110.99v525.69l-295.91,62.88c-20.06,44.47-33.33,92.75-38.42,143.37l334.33-71.05v170.26l-358.3,76.14c-20.06,44.47-33.32,92.75-38.4,143.37l375.04-79.7c30.53-6.35,56.77-24.4,73.83-49.24l68.78-101.97v-.02c7.14-10.55,11.3-23.27,11.3-36.97v-149.98l132.25-28.11v270.4l424.53-90.28Z" />
+                </svg>
+              </span>
+            </p>
+
+            <a class="ws-cta" href="workshop.html">
+              التفاصيل والتسجيل
+              <svg class="ws-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M19 12H5M11 18l-6-6 6-6" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- ============ 2 · THE WAITLIST ============ -->
+      <article class="ws-card ws-card--quiet">
+        <div class="ws-card-body ws-card-body--quiet">
+          <p class="ws-kicker">قائمة الانتظار</p>
+          <h3 class="ws-card-title">الدورة القادمة</h3>
+          <p class="ws-quiet-line">تُعلن المواعيد والأسعار عند فتح التسجيل</p>
+
+          <a
+            class="link ws-link"
+            href="index.html#booking"
+            data-placeholder="waitlist-url"
+          >
+            انضم إلى قائمة الانتظار
+            <svg class="ws-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M19 12H5M11 18l-6-6 6-6" />
+            </svg>
+          </a>
+        </div>
+      </article>
+
+      <!-- ============ 3 · THE COMMUNITY ============ -->
+      <article class="ws-card ws-card--quiet ws-card--community">
+        <div class="ws-card-body ws-card-body--quiet">
+          <p class="ws-kicker">ديسكورد</p>
+          <h3 class="ws-card-title">مجتمع موجة</h3>
+          <p class="ws-quiet-line">
+            قناة للأسئلة ومراجعة الشارتات بين الجلسات، وتُعلن فيها الورش القادمة.
+          </p>
+
+          <a
+            class="ws-cta ws-cta--outline"
+            href="index.html#booking"
+            data-placeholder="discord-invite"
+          >
+            انضم إلى ديسكورد
+            <svg class="ws-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M19 12H5M11 18l-6-6 6-6" />
+            </svg>
+          </a>
+        </div>
+      </article>
+
+    </div>
+
+    <p class="ws-grid-note">
+      الورش تُعلن دائمًا هنا وفي ديسكورد قبل فتح التسجيل.
+    </p>
+
+  </div>
+</section>

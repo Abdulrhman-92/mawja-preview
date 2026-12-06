@@ -1,0 +1,186 @@
+/* ===================== HEADER ===================== */
+
+/* The bar floats over the page, so in-page anchors are offset to clear it. */
+html { scroll-padding-top: 104px; }
+
+#site-header {
+  position: fixed;
+  top: 16px; right: 0; left: 0;
+  z-index: 1000;
+  background: transparent;
+  padding: 0 24px;
+  transition: top 300ms ease;
+}
+.header-inner {
+  max-width: 1200px; margin: 0 auto;
+  padding: 10px 20px 10px 24px;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  background: rgba(255,255,255,0.82);
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(10,31,51,0.10);
+  border-radius: 60px;
+  box-shadow: 0 4px 24px rgba(10,31,51,0.10);
+}
+.header-logo { flex-shrink: 0; display: flex; align-items: center; }
+
+/* --- logo lockup (mark + wordmark) ---------------------------------------
+   The agreed lockup: 40px mark, two-line wordmark beside it. The link keeps
+   the mark's old 48px box (44px at mobile), so the header bar never grows —
+   the mark shrank to 40px and the wordmark lives inside the space it freed.
+   Everything after this point is inline-logical, so RTL puts the mark on the
+   right and LTR mirrors it without a second rule. */
+.logo-lockup {
+  display: inline-flex; align-items: center; gap: 10px;
+  block-size: 48px;
+  color: var(--navy-900); text-decoration: none;
+  transition: opacity 200ms ease;
+}
+.logo-lockup .logo-mark { flex: none; inline-size: 40px; block-size: 40px; object-fit: contain; }
+.logo-words {
+  display: flex; flex-direction: column; align-items: flex-start;
+  text-align: start;
+  transform: translateY(0.5px); /* optical centring against the mark: the ج descender */
+}
+.logo-word-ar {
+  font-family: var(--font-ar);
+  font-size: 20px; font-weight: 600; line-height: 1.2;
+  color: var(--navy-900); white-space: nowrap;
+}
+.logo-word-en {
+  font-family: var(--font-en);
+  font-size: 10px; font-weight: 600; line-height: 1.2;
+  letter-spacing: .18em; text-transform: uppercase;
+  color: var(--text-muted); white-space: nowrap;
+}
+.logo-lockup:hover { opacity: 0.9; }
+.header-nav { flex: 1; display: flex; justify-content: center; }
+.nav-list { display: flex; align-items: center; gap: 4px; }
+.nav-item { position: relative; }
+.nav-link {
+  display: inline-block; padding: 8px 14px;
+  font-size: 15px; font-weight: 600; color: var(--text-dark);
+  border-radius: 6px; transition: color 200ms ease;
+  position: relative; white-space: nowrap;
+}
+.nav-link:hover { color: var(--action-700); }
+.nav-link[aria-current="page"] { color: var(--accent-ink); }
+.nav-link::after {
+  content: ''; position: absolute;
+  bottom: 4px; inset-inline: 14px;
+  height: 2px; background: currentColor;
+  transform: scaleX(0);
+  transform-origin: 100% 50%; /* grows from the inline-start edge in RTL */
+  transition: transform 200ms ease; border-radius: 2px;
+}
+html[dir="ltr"] .nav-link::after { transform-origin: 0 50%; }
+.nav-link:hover::after,
+.nav-link[aria-current="page"]::after { transform: scaleX(1); }
+.header-actions { flex-shrink: 0; display: flex; align-items: center; gap: 16px; }
+.btn-cta {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 10px 22px;
+  background: var(--gold-primary); color: var(--white);
+  font-family: var(--font-ar); font-size: 14px; font-weight: 700;
+  border-radius: 50px; border: 2px solid var(--gold-primary);
+  cursor: pointer; white-space: nowrap;
+  transition: background 200ms ease, transform 200ms ease, box-shadow 200ms ease;
+}
+.btn-cta:hover { background: var(--action-700); border-color: var(--action-700); transform: translateY(-1px); }
+.hamburger {
+  display: none; flex-direction: column; justify-content: center; align-items: center;
+  width: 44px; height: 44px; gap: 5px;
+  background: none; border: none; cursor: pointer; padding: 4px;
+  border-radius: 8px; transition: background 200ms ease;
+}
+.hamburger span {
+  display: block; width: 24px; height: 2px;
+  background: var(--text-dark); border-radius: 2px;
+  transition: transform 300ms ease, opacity 300ms ease, width 300ms ease;
+  transform-origin: center;
+}
+.hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; width: 0; }
+.hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+.mobile-menu {
+  display: none; position: fixed;
+  top: 80px; right: 0; left: 0;
+  background: var(--white);
+  box-shadow: 0 8px 30px rgba(10,31,51,0.10);
+  max-height: calc(100vh - 80px); overflow-y: auto;
+  transform: translateY(-10px); opacity: 0; visibility: hidden;
+  transition: transform 300ms ease, opacity 300ms ease, visibility 300ms ease;
+  z-index: 999;
+}
+.mobile-menu.open { transform: translateY(0); opacity: 1; visibility: visible; }
+.mobile-menu-inner { padding: 16px 24px 24px; }
+.mobile-nav-item { border-bottom: 1px solid rgba(10,31,51,0.05); }
+.mobile-nav-item:last-child { border-bottom: none; }
+.mobile-nav-link {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 0; font-size: 16px; font-weight: 600; color: var(--text-dark);
+  transition: color 200ms ease;
+}
+.mobile-nav-link:hover,
+.mobile-nav-link[aria-current="page"] { color: var(--accent-ink); }
+.mobile-footer { margin-top: 16px; padding-top: 16px; border-top: 1px solid rgba(10,31,51,0.06); display: flex; flex-direction: column; gap: 16px; }
+.mobile-cta { display: block; text-align: center; }
+.mobile-cta .btn-cta { width: 100%; justify-content: center; padding: 13px 22px; font-size: 15px; }
+
+@media (max-width: 767px) {
+  html { scroll-padding-top: 96px; }
+  .hamburger { display: flex; }
+  .header-nav { display: none; }
+  .header-actions .btn-cta { display: none; }
+  .mobile-menu { display: block; }
+  .logo-lockup { block-size: 44px; gap: 8px; }
+}
+@media (min-width: 768px) and (max-width: 1024px) {
+  .nav-link { padding: 8px 10px; font-size: 14px; }
+}
+
+/* ===================== LANGUAGE SWITCH =====================
+   One control, two locales. Both links live in the markup so the hrefs are
+   real without JavaScript; js/header.js keeps only the link that leads to the
+   other locale visible and rewrites both hrefs from location.pathname. No
+   copy is generated here — the labels are the two language names, each
+   carrying its own `lang`, so a screen reader pronounces them correctly even
+   though the surrounding page is in the other language. */
+.lang-switch { display: flex; align-items: center; flex-shrink: 0; }
+.lang-link {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-inline-size: 44px; min-block-size: 44px;
+  padding: 0 10px;
+  font-family: var(--font-en);
+  font-size: 12px; font-weight: 600; line-height: 1;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  border: 1px solid var(--edge-cool);
+  border-radius: 999px;
+  transition: color 200ms ease, border-color 200ms ease, background-color 200ms ease;
+}
+/* Arabic is read connected: no tracking, and one step up in size. */
+.lang-link[lang="ar"] {
+  font-family: var(--font-ar);
+  font-size: 13px;
+  letter-spacing: 0;
+}
+.lang-link:hover { color: var(--action-700); border-color: var(--edge-action); }
+.lang-link:focus-visible {
+  outline: 2px solid var(--action-600);
+  outline-offset: 2px;
+}
+/* The inactive locale is removed from the tab order by the attribute, and the
+   attribute must win over the display rules above. */
+.lang-switch [hidden] { display: none !important; }
+/* In the drawer the control sits on its own row above the CTA. */
+.mobile-lang { display: flex; justify-content: flex-start; margin-bottom: 16px; }
+
+/* Hover is decoration, never information: when the reader asks for less
+   motion the colour and underline still land, they just land instantly. */
+@media (prefers-reduced-motion: reduce) {
+  .logo-lockup,
+  .nav-link,
+  .nav-link::after,
+  .btn-cta,
+  .lang-link { transition-duration: 0ms; }
+}

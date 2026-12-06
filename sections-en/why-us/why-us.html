@@ -1,0 +1,182 @@
+<!-- ==================== WHY US (ENGLISH) ==================== -->
+<section id="why-us" class="wu-section">
+  <div class="wu-inner">
+
+    <div class="wu-header">
+      <p class="wu-label">Before and after the session</p>
+      <h2 class="wu-heading">The same tool,<br>and the same levels</h2>
+    </div>
+
+    <div class="wu-bento">
+
+      <!-- COL 1 (58%) — the before/after plate. One object, one job: the same
+           chart, before and after the workshop. The live hour, the tool list
+           and the 4 / 12 h facts already live in the hero ridge and in
+           «What is included», so they are not said again here. -->
+      <div class="wu-col wu-col-plate">
+
+        <div class="wu-ba-card" id="baWrap">
+          <div class="wu-ba-layer wu-ba-before">
+            <img src="assets/brand/chart-dark.jpg" alt="Before the session — a dark chart with no levels drawn" draggable="false" loading="lazy">
+          </div>
+          <div class="wu-ba-layer wu-ba-after" id="baAfter">
+            <img src="assets/brand/chart-light.jpg" alt="After the session — the same chart with levels drawn" draggable="false" loading="lazy">
+          </div>
+          <div class="wu-ba-divider" id="baDivider">
+            <div class="wu-ba-handle">
+              <i class="fas fa-chevron-left"></i>
+              <i class="fas fa-chevron-right"></i>
+            </div>
+          </div>
+          <span class="wu-ba-tag wu-ba-tag-l">After the session</span>
+          <span class="wu-ba-tag wu-ba-tag-r">Before the session</span>
+          <!-- Caption is meta only: the section's h2 already says what the
+               plate proves, so the plate does not repeat it. -->
+          <div class="wu-ba-caption">
+            <div class="wu-ba-meta">
+              <span><i class="fas fa-chart-line"></i> Illustrative chart</span>
+              <span class="wu-dot"></span>
+              <span>Not advice</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- COL 2 (42%) — the vertical feed: every voice moves, none is pinned.
+           The feed is the owner's reference behaviour: quotes travel upward
+           through a fixed-height viewport like a chat. It is switched off under
+           prefers-reduced-motion, where it becomes a scrollable column. -->
+      <div class="wu-col wu-col-voices">
+        <div class="wu-quotes" id="wuQuotes">
+
+          <div class="wu-quotes-head">
+            <p class="wu-label">Participant voices</p>
+            <h3 class="wu-quote-title">What attendees say</h3>
+          </div>
+
+          <!-- One notice for the whole set: said once, above the viewport, and
+               never repeated inside a card. -->
+          <p class="wu-feed-notice">Sample quotes — to be replaced with real ones at handover</p>
+
+          <!-- Feed viewport — the only clipping box, and the element the
+               keyboard focuses. tabindex makes it pausable without a pointer
+               (:focus-within) and, under reduced motion, scrollable by arrow
+               keys; role=region gives it a name to land on. -->
+          <div class="wu-feed">
+            <div class="wu-feed-viewport" id="wuFeed" tabindex="0" role="region"
+                 aria-label="Participant voices — a list that moves upward and pauses on hover or focus">
+              <div class="wu-feed-track">
+
+                <div class="wu-feed-set">
+                  <figure class="wu-quote-card" data-placeholder="real-quote">
+                    <blockquote><p>“The first time I could tell price movement from noise.”</p></blockquote>
+                    <figcaption class="wu-quote-by">
+                      <strong>Participant</strong>
+                      <span class="wu-quote-meta">Jeddah · trades gold</span>
+                    </figcaption>
+                  </figure>
+
+                  <figure class="wu-quote-card" data-placeholder="real-quote">
+                    <blockquote><p>“The part that changed my approach was risk management, not indicators.”</p></blockquote>
+                    <figcaption class="wu-quote-by">
+                      <strong>Participant</strong>
+                      <span class="wu-quote-meta">Riyadh · trades indices</span>
+                    </figcaption>
+                  </figure>
+
+                  <figure class="wu-quote-card" data-placeholder="real-quote">
+                    <blockquote><p>“I now wait for the candle to close before any decision, and that alone cut my mistakes.”</p></blockquote>
+                    <figcaption class="wu-quote-by">
+                      <strong>Participant</strong>
+                      <span class="wu-quote-meta">Dammam · trades gold</span>
+                    </figcaption>
+                  </figure>
+
+                  <figure class="wu-quote-card" data-placeholder="real-quote">
+                    <blockquote><p>“The workshop taught me to draw the level myself instead of copying it from someone.”</p></blockquote>
+                    <figcaption class="wu-quote-by">
+                      <strong>Participant</strong>
+                      <span class="wu-quote-meta">Khobar · trades currencies</span>
+                    </figcaption>
+                  </figure>
+
+                  <figure class="wu-quote-card" data-placeholder="real-quote">
+                    <blockquote><p>“The first time I understood why my earlier trades failed, not just how to open one.”</p></blockquote>
+                    <figcaption class="wu-quote-by">
+                      <strong>Participant</strong>
+                      <span class="wu-quote-meta">Mecca · trades currencies</span>
+                    </figcaption>
+                  </figure>
+
+                  <figure class="wu-quote-card" data-placeholder="real-quote">
+                    <blockquote><p>“The weekly review kept me on the plan instead of momentary enthusiasm.”</p></blockquote>
+                    <figcaption class="wu-quote-by">
+                      <strong>Participant</strong>
+                      <span class="wu-quote-meta">Madinah · trades indices</span>
+                    </figcaption>
+                  </figure>
+                </div>
+
+                <!-- One duplicate set keeps the wrap seamless. Hidden from AT and
+                     removed entirely under reduced motion. -->
+                <div class="wu-feed-set wu-feed-set--clone" aria-hidden="true">
+                  <figure class="wu-quote-card" data-placeholder="real-quote">
+                    <blockquote><p>“The first time I could tell price movement from noise.”</p></blockquote>
+                    <figcaption class="wu-quote-by">
+                      <strong>Participant</strong>
+                      <span class="wu-quote-meta">Jeddah · trades gold</span>
+                    </figcaption>
+                  </figure>
+
+                  <figure class="wu-quote-card" data-placeholder="real-quote">
+                    <blockquote><p>“The part that changed my approach was risk management, not indicators.”</p></blockquote>
+                    <figcaption class="wu-quote-by">
+                      <strong>Participant</strong>
+                      <span class="wu-quote-meta">Riyadh · trades indices</span>
+                    </figcaption>
+                  </figure>
+
+                  <figure class="wu-quote-card" data-placeholder="real-quote">
+                    <blockquote><p>“I now wait for the candle to close before any decision, and that alone cut my mistakes.”</p></blockquote>
+                    <figcaption class="wu-quote-by">
+                      <strong>Participant</strong>
+                      <span class="wu-quote-meta">Dammam · trades gold</span>
+                    </figcaption>
+                  </figure>
+
+                  <figure class="wu-quote-card" data-placeholder="real-quote">
+                    <blockquote><p>“The workshop taught me to draw the level myself instead of copying it from someone.”</p></blockquote>
+                    <figcaption class="wu-quote-by">
+                      <strong>Participant</strong>
+                      <span class="wu-quote-meta">Khobar · trades currencies</span>
+                    </figcaption>
+                  </figure>
+
+                  <figure class="wu-quote-card" data-placeholder="real-quote">
+                    <blockquote><p>“The first time I understood why my earlier trades failed, not just how to open one.”</p></blockquote>
+                    <figcaption class="wu-quote-by">
+                      <strong>Participant</strong>
+                      <span class="wu-quote-meta">Mecca · trades currencies</span>
+                    </figcaption>
+                  </figure>
+
+                  <figure class="wu-quote-card" data-placeholder="real-quote">
+                    <blockquote><p>“The weekly review kept me on the plan instead of momentary enthusiasm.”</p></blockquote>
+                    <figcaption class="wu-quote-by">
+                      <strong>Participant</strong>
+                      <span class="wu-quote-meta">Madinah · trades indices</span>
+                    </figcaption>
+                  </figure>
+                </div>
+
+              </div><!-- /.wu-feed-track -->
+            </div><!-- /.wu-feed-viewport -->
+          </div><!-- /.wu-feed -->
+
+        </div><!-- /.wu-quotes -->
+      </div>
+
+    </div><!-- /.wu-bento -->
+  </div>
+</section>

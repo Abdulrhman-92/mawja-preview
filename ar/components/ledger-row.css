@@ -1,0 +1,73 @@
+/* ==========================================================================
+   MAWJA — ledger row · five facts, always in the same order
+
+   Tokens: --hairline, --edge, --sp-1, --sp-3, --grid-gap, --fs-micro,
+   --fs-small, --fw-semibold, --lh-ui, --text, --text-muted.
+
+   Rules enforced here:
+   - label on the inline-start, value on the inline-end;
+   - one hairline between pairs (border-block-start), never a boxed card;
+   - tabular figures, so AR/EN never reflow a price or a time;
+   - stacked at 375, single line from 768, and no fixed widths.
+   ========================================================================== */
+
+.ledger {
+  display: grid;
+  margin: 0;
+  padding: 0;
+}
+
+.ledger__row {
+  display: grid;
+  gap: var(--sp-1);
+  min-inline-size: 0;
+  padding-block: var(--sp-3);
+}
+
+.ledger__row + .ledger__row {
+  border-block-start: var(--hairline) solid var(--edge);
+}
+
+.ledger__label {
+  font-size: var(--fs-micro);
+  line-height: var(--lh-ui);
+  color: var(--text-muted);
+}
+
+.ledger__value {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--sp-1);
+  min-inline-size: 0;
+  font-size: var(--fs-small);
+  line-height: var(--lh-ui);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+  color: var(--text);
+}
+
+.ledger__value .icon {
+  color: var(--text-muted);
+}
+
+.ledger__value--price {
+  font-weight: var(--fw-semibold);
+}
+
+@media (min-width: 768px) {
+  .ledger__row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: var(--grid-gap);
+  }
+
+  .ledger__label {
+    font-size: var(--fs-small);
+  }
+
+  .ledger__value {
+    justify-content: flex-end;
+    text-align: end;
+  }
+}

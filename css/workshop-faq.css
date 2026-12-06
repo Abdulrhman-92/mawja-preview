@@ -1,0 +1,197 @@
+/* ==========================================================================
+   MAWJA — workshop detail · FAQ (main column)
+   --------------------------------------------------------------------------
+   Clinic accordion: rounded rows, white when closed, paper-100 when open, one
+   hairline each and a + that turns into × through a 45° rotation. Native
+   <details name> gives one-open-at-a-time without a script; browsers that do
+   not support the name attribute simply allow more than one row open.
+   ========================================================================== */
+
+.wf-section {
+  min-inline-size: 0;
+  padding: 48px 0 56px;
+  border-block-start: 1px solid var(--edge-cool);
+}
+
+/* --- head ----------------------------------------------------------------- */
+
+.wf-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 10px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--accent-ink);
+}
+
+.wf-eyebrow-rule {
+  display: block;
+  flex: none;
+  width: 22px;
+  height: 2px;
+  border-radius: 2px;
+  background-color: var(--action-600);
+}
+
+.wf-title {
+  margin: 0 0 8px;
+  font-size: clamp(24px, 2.6vw, 32px);
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--text-dark);
+  text-wrap: balance;
+}
+
+.wf-note {
+  margin: 0 0 20px;
+  max-width: 52ch;
+  font-size: 13.5px;
+  line-height: 1.85;
+  color: var(--text-muted);
+}
+
+/* --- rows ----------------------------------------------------------------- */
+
+.wf-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.wf-item {
+  min-inline-size: 0;
+  background-color: var(--paper-50);
+  border: 1px solid var(--edge-cool);
+  border-radius: 14px;
+  overflow: hidden;
+  transition: background-color 180ms ease, border-color 180ms ease;
+}
+
+.wf-item[open] {
+  background-color: var(--paper-100);
+}
+
+@media (hover: hover) {
+  .wf-item:not([open]):hover {
+    border-color: var(--edge-action);
+  }
+}
+
+.wf-q {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 15px;
+  cursor: pointer;
+  list-style: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.wf-q::-webkit-details-marker {
+  display: none;
+}
+
+.wf-q:focus-visible {
+  outline: 2px solid var(--navy-900);
+  outline-offset: -3px;
+}
+
+.wf-q-text {
+  min-inline-size: 0;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.6;
+  color: var(--text-dark);
+}
+
+.wf-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  inline-size: 26px;
+  block-size: 26px;
+  border-radius: 50%;
+  background-color: var(--paper-100);
+  border: 1px solid transparent;
+  color: var(--accent-ink);
+  transition: transform 180ms ease, background-color 180ms ease, border-color 180ms ease;
+}
+
+.wf-icon svg {
+  width: 13px;
+  height: 13px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* The + becomes × — a rotation, not a second icon. */
+.wf-item[open] .wf-icon {
+  transform: rotate(45deg);
+  background-color: var(--paper-50);
+  border-color: var(--edge-cool);
+}
+
+/* --- answer --------------------------------------------------------------- */
+
+.wf-a {
+  padding: 0 15px 15px;
+}
+
+.wf-a p {
+  margin: 0;
+  padding-block-start: 11px;
+  border-block-start: 1px solid var(--edge-cool);
+  max-width: 66ch;
+  font-size: 14px;
+  line-height: 1.9;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   ≥ 768
+   ========================================================================== */
+
+@media (min-width: 768px) {
+  .wf-section {
+    padding: 52px 0 60px;
+  }
+
+  .wf-q {
+    padding: 16px 18px;
+  }
+
+  .wf-q-text {
+    font-size: 15.5px;
+  }
+
+  .wf-a {
+    padding: 0 18px 16px;
+  }
+
+  .wf-a p {
+    font-size: 14.5px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .wf-list {
+    gap: 9px;
+  }
+}
+
+/* ==========================================================================
+   Reduced motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .wf-item,
+  .wf-icon {
+    transition: none;
+  }
+}

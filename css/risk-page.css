@@ -1,0 +1,126 @@
+/* ===================== RISK PAGE =====================
+   One paper-50 reading band on a 760px measure, the same page frame as
+   legal.css. Four blocks separated by the one rhythm hairline; no cards, no
+   fills, no shadows. The ordinal is a margin index only — it is decorative
+   (aria-hidden) and carries no information the heading does not. */
+
+.rkp-section {
+  padding: 136px 24px 96px;
+  background: var(--paper-50);
+}
+
+.rkp-inner {
+  max-width: 760px;
+  margin-inline: auto;
+}
+
+/* --- title block --------------------------------------------------------- */
+.rkp-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent-ink);
+  letter-spacing: 0.08em;
+  margin: 0 0 14px;
+}
+
+.rkp-title {
+  font-size: clamp(28px, 3vw, 42px);
+  font-weight: 700;
+  color: var(--text-dark);
+  line-height: 1.25;
+  margin: 0 0 16px;
+}
+
+.rkp-lead {
+  font-size: 15px;
+  line-height: 1.9;
+  color: var(--text-muted);
+  margin: 0 0 24px;
+}
+
+/* --- the four blocks ------------------------------------------------------ */
+.rkp-blocks {
+  display: block;
+}
+
+.rkp-block {
+  padding-block: 28px;
+  border-block-start: 1px solid var(--edge-cool);
+}
+
+.rkp-block:first-child {
+  padding-block-start: 0;
+  border-block-start: 0;
+}
+
+.rkp-index {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent-ink);
+  font-variant-numeric: tabular-nums;
+  margin: 0 0 10px;
+}
+
+.rkp-block h2 {
+  font-size: clamp(20px, 2vw, 24px);
+  font-weight: 600;
+  color: var(--text-dark);
+  line-height: 1.45;
+  margin: 0 0 12px;
+}
+
+.rkp-block p {
+  font-size: 15px;
+  line-height: 1.95;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+/* --- closing line + terms link ------------------------------------------- */
+.rkp-close {
+  margin: 8px 0 0;
+  padding-block-start: 24px;
+  border-block-start: 1px solid var(--edge-cool);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.85;
+  color: var(--text-dark);
+}
+
+.rkp-link-row {
+  margin: 28px 0 0;
+}
+
+.rkp-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent-ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.rkp-link:hover {
+  color: var(--gold-dark);
+}
+
+.rkp-link:focus-visible {
+  outline: 2px solid var(--action-700);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* --- responsive ---------------------------------------------------------- */
+@media (max-width: 900px) {
+  .rkp-section { padding: 120px 20px 72px; }
+  .rkp-lead { margin-bottom: 20px; }
+}
+
+@media (max-width: 480px) {
+  .rkp-section { padding: 112px 16px 64px; }
+  .rkp-block { padding-block: 24px; }
+}

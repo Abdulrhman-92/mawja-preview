@@ -1,0 +1,299 @@
+/* ===================== ABOUT PAGE =====================
+   Three bands, full-bleed by construction (the section element is the band, so
+   it carries no lateral margin, no max-width and no radius): paper-50 for the
+   title and the four-session copy, paper-100 for «كيف نعلّم», paper-50 for the
+   closing CTA pair. Content measure 1120px; gutters live on the band's inline
+   padding. The copy and the two photographs are the home #about block lifted
+   verbatim — only the shell is new. */
+
+.abp-intro {
+  padding: 136px 24px 72px;
+  background: var(--paper-50);
+}
+
+.abp-inner {
+  max-width: 1120px;
+  margin-inline: auto;
+}
+
+/* --- title block --------------------------------------------------------- */
+.abp-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent-ink);
+  letter-spacing: 0.08em;
+  margin: 0 0 14px;
+}
+
+.abp-title {
+  font-size: clamp(30px, 3.4vw, 46px);
+  font-weight: 700;
+  color: var(--text-dark);
+  line-height: 1.3;
+  margin: 0 0 14px;
+}
+
+.abp-lead {
+  max-width: 62ch;
+  font-size: 16px;
+  line-height: 1.9;
+  color: var(--text-muted);
+  margin: 0 0 56px;
+}
+
+/* --- copy grid ----------------------------------------------------------- */
+.abp-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: 64px;
+  align-items: stretch;
+}
+
+/* The media column takes the row height, so the two photographs never leave a
+   hole under the copy: the gold frame is the taller half, the chart sits under
+   it. At 1024 the column turns into a two-up row with real aspect ratios. */
+.abp-media {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-height: 420px;
+}
+
+.abp-fig {
+  display: block;
+  flex: 1 1 0;
+  min-height: 0;
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--paper-100);
+}
+
+.abp-fig:first-child { flex-grow: 1.55; }
+
+.abp-fig img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.abp-subtitle {
+  font-size: clamp(24px, 2.6vw, 36px);
+  font-weight: 700;
+  color: var(--text-dark);
+  line-height: 1.45;
+  margin: 0 0 20px;
+}
+
+.abp-body {
+  font-size: 15px;
+  line-height: 1.95;
+  color: var(--text-muted);
+  margin: 0 0 16px;
+}
+
+.abp-checks {
+  display: grid;
+  gap: 12px;
+  margin: 26px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.abp-checks li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-dark);
+  line-height: 1.6;
+}
+
+.abp-check {
+  display: inline-flex;
+  flex: none;
+  margin-block-start: 3px;
+  color: var(--accent-ink);
+}
+
+.abp-check svg { display: block; }
+
+.abp-meta {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 28px 0 0;
+  padding-block-start: 20px;
+  border-block-start: 1px solid var(--edge-cool);
+  font-variant-numeric: tabular-nums;
+}
+
+.abp-meta-label {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.abp-meta-value {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+/* --- band 2: how we teach ------------------------------------------------ */
+.abp-teach {
+  padding: 64px 24px 64px;
+  background: var(--paper-100);
+}
+
+.abp-teach-title {
+  font-size: clamp(22px, 2.2vw, 30px);
+  font-weight: 700;
+  color: var(--text-dark);
+  line-height: 1.4;
+  margin: 0 0 32px;
+}
+
+.abp-teach-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 40px;
+}
+
+.abp-teach-item {
+  padding-block-start: 22px;
+  border-block-start: 1px solid var(--edge-cool);
+}
+
+.abp-teach-index {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent-ink);
+  font-variant-numeric: tabular-nums;
+  margin: 0 0 12px;
+}
+
+.abp-teach-item h3 {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-dark);
+  line-height: 1.5;
+  margin: 0 0 8px;
+}
+
+.abp-teach-item p {
+  font-size: 15px;
+  line-height: 1.9;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+/* --- band 3: the one CTA pair -------------------------------------------- */
+.abp-cta-band {
+  padding: 56px 24px 88px;
+  background: var(--paper-50);
+}
+
+.abp-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.abp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 12px 28px;
+  border-radius: 100px;
+  font-family: var(--font-ar);
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+
+.abp-btn--primary {
+  background: var(--gold-primary);
+  color: var(--white);
+  box-shadow: var(--glow-cta);
+}
+
+.abp-btn--primary:hover {
+  background: var(--gold-dark);
+  box-shadow: var(--glow-cta-hover);
+}
+
+.abp-btn--primary:active { transform: translateY(1px); }
+
+.abp-btn--secondary {
+  background: transparent;
+  color: var(--accent-ink);
+  border: 1px solid var(--paper-600);
+}
+
+.abp-btn--secondary:hover {
+  background: var(--paper-100);
+  border-color: var(--accent-ink);
+}
+
+.abp-btn:focus-visible {
+  outline: 2px solid var(--action-700);
+  outline-offset: 3px;
+}
+
+.abp-btn-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--gold-dark);
+  font-size: 12px;
+}
+
+/* --- responsive ---------------------------------------------------------- */
+@media (max-width: 1024px) {
+  .abp-grid { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .abp-media {
+    flex-direction: row;
+    min-height: 0;
+  }
+  .abp-fig,
+  .abp-fig:first-child { flex: 1 1 0; }
+  .abp-fig img {
+    height: auto;
+    aspect-ratio: 4 / 3.4;
+  }
+  .abp-teach-list { gap: 28px; }
+}
+
+@media (max-width: 900px) {
+  .abp-intro { padding: 120px 20px 56px; }
+  .abp-lead { margin-bottom: 40px; }
+  .abp-teach { padding: 52px 20px; }
+  .abp-cta-band { padding: 48px 20px 72px; }
+}
+
+@media (max-width: 768px) {
+  .abp-teach-list { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+}
+
+@media (max-width: 480px) {
+  .abp-intro { padding: 112px 16px 48px; }
+  .abp-media { flex-direction: column; gap: 12px; }
+  .abp-fig,
+  .abp-fig:first-child { flex: 0 0 auto; }
+  .abp-fig img { aspect-ratio: 4 / 2.9; }
+  .abp-teach { padding: 44px 16px; }
+  .abp-cta-band { padding: 40px 16px 64px; }
+  .abp-actions { flex-direction: column; align-items: stretch; }
+  .abp-btn { width: 100%; }
+}

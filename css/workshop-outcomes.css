@@ -1,0 +1,215 @@
+/* ==========================================================================
+   MAWJA — workshop detail · outcomes (main column)
+   --------------------------------------------------------------------------
+   Clinic service-page pattern: one highlighted box carries the promise, the
+   four checks carry the proof, and the photograph is a side note at 768 and
+   up — below the list on a phone, never a hero image.
+   ========================================================================== */
+
+.wo-section {
+  min-inline-size: 0;
+  padding: 44px 0 48px;
+  border-block-start: 1px solid var(--edge-cool);
+}
+
+/* --- head ----------------------------------------------------------------- */
+
+.wo-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 10px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--accent-ink);
+}
+
+.wo-eyebrow-rule {
+  display: block;
+  flex: none;
+  width: 22px;
+  height: 2px;
+  border-radius: 2px;
+  background-color: var(--action-600);
+}
+
+.wo-title {
+  margin: 0 0 22px;
+  font-size: clamp(24px, 2.6vw, 32px);
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--text-dark);
+  text-wrap: balance;
+}
+
+/* --- highlighted statement ------------------------------------------------ */
+
+.wo-statement {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  padding: 18px;
+  background-color: var(--paper-50);
+  border: 1px solid var(--edge-cool);
+  border-radius: 16px;
+}
+
+.wo-statement-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  inline-size: 36px;
+  block-size: 36px;
+  margin-block-start: 1px;
+  border-radius: 10px;
+  background-color: var(--action-100);
+  color: var(--action-800);
+}
+
+.wo-statement-icon svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.wo-statement-text {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 500;
+  line-height: 1.85;
+  color: var(--text-dark);
+}
+
+/* --- checks + photograph -------------------------------------------------- */
+
+.wo-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 22px;
+  margin-block-start: 22px;
+}
+
+.wo-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wo-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+}
+
+.wo-item + .wo-item {
+  margin-block-start: 14px;
+}
+
+.wo-check {
+  flex: none;
+  display: grid;
+  place-items: center;
+  inline-size: 24px;
+  block-size: 24px;
+  margin-block-start: 2px;
+  border-radius: 50%;
+  background-color: var(--action-600);
+  color: var(--paper-50);
+}
+
+.wo-check svg {
+  width: 13px;
+  height: 13px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.wo-item-text {
+  min-inline-size: 0;
+  font-size: 14.5px;
+  line-height: 1.8;
+  color: var(--text-dark);
+}
+
+.wo-figure {
+  margin: 0;
+  min-inline-size: 0;
+}
+
+.wo-figure img {
+  display: block;
+  inline-size: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 16px;
+}
+
+/* --- closing paragraph ---------------------------------------------------- */
+
+.wo-close {
+  margin: 22px 0 0;
+  max-width: none;
+  font-size: 14px;
+  line-height: 1.9;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   ≥ 768 — list and photograph side by side
+   ========================================================================== */
+
+@media (min-width: 768px) {
+  .wo-section {
+    padding: 48px 0 52px;
+  }
+
+  /* Image ~42% with a 320px floor; the checks take the rest. Both start on
+     the same top line. */
+  .wo-body {
+    grid-template-columns: minmax(0, 1fr) minmax(320px, 42%);
+    gap: 24px;
+    align-items: start;
+  }
+
+  .wo-statement {
+    padding: 20px;
+  }
+
+  .wo-statement-text {
+    font-size: 16px;
+  }
+
+  .wo-item-text {
+    font-size: 15px;
+  }
+
+  .wo-close {
+    font-size: 14.5px;
+  }
+}
+
+/* Between 1024 and 1143 the sidebar leaves the main column too narrow for a
+   320px image plus readable checks; the row stacks instead of squeezing. */
+@media (min-width: 1024px) and (max-width: 1143px) {
+  .wo-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .wo-title {
+    margin-bottom: 24px;
+  }
+
+  .wo-figure img {
+    aspect-ratio: 4 / 3;
+  }
+}

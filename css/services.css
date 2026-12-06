@@ -1,0 +1,238 @@
+/* ===================== SERVICES =====================
+   Rhythm position 3 — PAPER-100 band (#F5F8FA) with white cards on it. The
+   cards carry the #E6EDF2 hairline, because a white fill on paper-100 measures
+   1.07:1 — the edge is what holds the object at 1.11:1. */
+.services-section {
+  position: relative;
+  padding: 80px 24px;
+  background: var(--paper-100);
+  overflow: hidden;
+}
+
+.services-container {
+  position: relative;
+  z-index: 1;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 80px 64px;
+}
+
+/* ---- Chart-paper grid ------------------------------------------------
+   The one platform texture in this section: 1px sky lines on a 32px pitch at
+   3.5% — the grid of a price chart, not an ornament. It lives only in the
+   band's top padding strip, so no glyph ever sits on it, it fades out at all
+   four edges, and it is not rendered below 768. No image, no SVG. */
+@media (min-width: 768px) {
+  .services-section::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    height: 72px;
+    background-image:
+      repeating-linear-gradient(to right, var(--gridline) 0 1px, transparent 1px 32px),
+      repeating-linear-gradient(to bottom, var(--gridline) 0 1px, transparent 1px 32px);
+    /* mask alpha only — the colour here is luminance, never paint */
+    -webkit-mask-image: radial-gradient(ellipse 72% 120% at 50% 0%, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0) 72%);
+    mask-image: radial-gradient(ellipse 72% 120% at 50% 0%, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0) 72%);
+    pointer-events: none;
+    z-index: 0;
+  }
+}
+
+/* ---- Header ---- */
+.services-header {
+  text-align: center;
+  margin-bottom: 56px;
+}
+
+.services-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(14,124,168,0.10);
+  border: 1px solid rgba(14,124,168,0.26);
+  color: var(--accent-ink);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 7px 16px;
+  border-radius: 50px;
+  margin-bottom: 20px;
+}
+
+.services-badge-dot {
+  width: 6px; height: 6px;
+  background: var(--gold-primary);
+  border-radius: 50%;
+  animation: pulse-dot 2s infinite;
+}
+
+.services-heading {
+  font-size: clamp(26px, 3vw, 44px);
+  font-weight: 700;
+  color: var(--text-dark);
+  line-height: 1.45;
+}
+
+/* ---- Grid ---- */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  margin-bottom: 36px;
+}
+
+/* ---- Card ---- */
+.service-card {
+  background: var(--paper-50);
+  border: 1px solid var(--edge-cool);
+  border-radius: 24px;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  transition: transform 250ms ease, border-color 250ms ease;
+  cursor: pointer;
+  text-decoration: none;
+  color: inherit;
+}
+
+.service-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.service-card-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-dark);
+  line-height: 1.4;
+  width: calc(100% - 60px);
+}
+
+.service-card-arrow {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  background: var(--gold-primary);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  color: var(--white);
+  transition: background 250ms ease, transform 250ms ease;
+}
+
+.service-card-desc {
+  font-size: 14px;
+  color: var(--text-muted);
+  line-height: 1.8;
+  margin-bottom: 24px;
+  flex: 1;
+}
+
+/* ---- Card image ---- */
+.service-card-img {
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+.service-card-img figure {
+  display: block;
+  border-radius: 18px;
+  overflow: hidden;
+  margin: 0;
+}
+
+.service-card-img img {
+  width: 100%;
+  aspect-ratio: 1 / 0.65;
+  object-fit: cover;
+  border-radius: 18px;
+  display: block;
+  transition: transform 250ms ease;
+}
+
+/* ---- Hover — decoration only -------------------------------------------
+   The card lifts 3px and its hairline firms to action-600 at 40%; the
+   photograph inside scales 1.03 on its own element. No shadow is added: the
+   system owns exactly two, and neither is a container. */
+@media (hover: hover) {
+  .service-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--edge-action);
+  }
+  .service-card:hover .service-card-img img { transform: scale(1.03); }
+  .service-card:hover .service-card-arrow {
+    background: var(--gold-dark);
+    transform: rotate(-45deg);
+  }
+}
+
+/* ---- Footer ---- */
+.services-footer {
+  text-align: center;
+  margin-top: 8px;
+}
+
+.services-footer p {
+  font-size: 15px;
+  color: var(--text-muted);
+}
+
+.services-footer p span {
+  display: inline-block;
+  background: var(--gold-primary);
+  color: var(--white);
+  font-weight: 700;
+  font-size: 13px;
+  padding: 3px 12px;
+  border-radius: 50px;
+  margin-left: 8px;
+}
+
+.services-footer p a {
+  color: var(--text-dark);
+  font-weight: 600;
+  text-decoration: underline;
+  transition: color 200ms ease;
+  margin-right: 6px;
+}
+
+.services-footer p a:hover { color: var(--accent-ink); }
+
+/* ---- Responsive ---- */
+@media (max-width: 1024px) {
+  .services-container { padding: 60px 40px; }
+  .services-grid { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+}
+
+@media (max-width: 768px) {
+  .services-section { padding: 40px 16px; }
+  /* the container is content, not a band: it carries no ground and no radius */
+  .services-container { padding: 48px 28px; }
+  .services-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .service-card { padding: 24px; }
+  .service-card-title { font-size: 17px; }
+}
+
+@media (max-width: 480px) {
+  .services-section { padding: 24px 12px; }
+  .services-container { padding: 36px 20px; }
+  .services-grid { grid-template-columns: 1fr; }
+}
+
+/* ---- Reduced motion: the hover gesture is disabled, the edge stays ---- */
+@media (prefers-reduced-motion: reduce) {
+  .service-card,
+  .service-card-img img,
+  .service-card-arrow { transition: none; }
+  .service-card:hover,
+  .service-card:hover .service-card-img img,
+  .service-card:hover .service-card-arrow { transform: none; }
+}

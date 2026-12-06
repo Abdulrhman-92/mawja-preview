@@ -1,0 +1,124 @@
+/* ===================== LEGAL =====================
+   One flat reading band on paper-50. Blocks are separated by the one rhythm
+   hairline; no cards, no shadows, no fills. The anchor offset is inherited
+   from `html { scroll-padding-top }` in header.css, so the fixed header never
+   covers a heading after a jump. */
+.legal-section {
+  padding: 136px 24px 96px;
+  background: var(--paper-50);
+}
+
+.legal-inner {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.legal-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent-ink);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.legal-heading {
+  font-size: clamp(28px, 3vw, 42px);
+  font-weight: 700;
+  color: var(--text-dark);
+  line-height: 1.25;
+  margin: 0 0 16px;
+}
+
+.legal-intro {
+  font-size: 15px;
+  line-height: 1.9;
+  color: var(--text-muted);
+  margin: 0 0 56px;
+}
+
+.legal-block {
+  padding-block: 32px;
+  border-block-start: 1px solid var(--edge-cool);
+}
+
+.legal-block:first-of-type {
+  padding-block-start: 0;
+  border-block-start: 0;
+}
+
+.legal-block h2 {
+  font-size: clamp(21px, 2vw, 26px);
+  font-weight: 600;
+  color: var(--text-dark);
+  line-height: 1.4;
+  margin: 0 0 16px;
+}
+
+.legal-block p {
+  font-size: 15px;
+  line-height: 1.9;
+  color: var(--text-muted);
+  margin: 0 0 14px;
+}
+
+.legal-block p:last-child {
+  margin-bottom: 0;
+}
+
+.legal-block a {
+  color: var(--accent-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.legal-block a:hover {
+  color: var(--action-600);
+}
+
+.legal-block a:focus-visible,
+.legal-back:focus-visible {
+  outline: 2px solid var(--action-600);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.legal-note {
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--text-muted);
+  margin: 40px 0 0;
+  padding-block-start: 24px;
+  border-block-start: 1px solid var(--edge-cool);
+}
+
+.legal-back-row {
+  margin: 32px 0 0;
+}
+
+.legal-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent-ink);
+}
+
+.legal-back:hover {
+  color: var(--action-600);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 900px) {
+  .legal-section { padding: 120px 20px 72px; }
+  .legal-intro { margin-bottom: 40px; }
+}
+
+@media (max-width: 480px) {
+  .legal-section { padding: 112px 16px 64px; }
+  .legal-block { padding-block: 28px; }
+}

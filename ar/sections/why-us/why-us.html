@@ -1,0 +1,182 @@
+<!-- ==================== WHY US ==================== -->
+<section id="why-us" class="wu-section">
+  <div class="wu-inner">
+
+    <div class="wu-header">
+      <p class="wu-label">قبل الجلسة وبعدها</p>
+      <h2 class="wu-heading">نفس الأداة،<br>ونفس المستويات</h2>
+    </div>
+
+    <div class="wu-bento">
+
+      <!-- COL 1 (58%) — the before/after plate. One object, one job: the same
+           chart, before and after the workshop. The live hour, the tool list
+           and the 4 / 12 h facts already live in the hero ridge and in
+           «ماذا تشمل», so they are not said again here. -->
+      <div class="wu-col wu-col-plate">
+
+        <div class="wu-ba-card" id="baWrap">
+          <div class="wu-ba-layer wu-ba-before">
+            <img src="assets/brand/chart-dark.jpg" alt="قبل الجلسة — شارت داكن بلا مستويات مرسومة" draggable="false" loading="lazy">
+          </div>
+          <div class="wu-ba-layer wu-ba-after" id="baAfter">
+            <img src="assets/brand/chart-light.jpg" alt="بعد الجلسة — نفس الشارت بمستويات مرسومة" draggable="false" loading="lazy">
+          </div>
+          <div class="wu-ba-divider" id="baDivider">
+            <div class="wu-ba-handle">
+              <i class="fas fa-chevron-left"></i>
+              <i class="fas fa-chevron-right"></i>
+            </div>
+          </div>
+          <span class="wu-ba-tag wu-ba-tag-l">بعد الجلسة</span>
+          <span class="wu-ba-tag wu-ba-tag-r">قبل الجلسة</span>
+          <!-- Caption is meta only: the section's h2 already says what the
+               plate proves, so the plate does not repeat it. -->
+          <div class="wu-ba-caption">
+            <div class="wu-ba-meta">
+              <span><i class="fas fa-chart-line"></i> شارت توضيحي</span>
+              <span class="wu-dot"></span>
+              <span>ليس توصية</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- COL 2 (42%) — the vertical feed: every voice moves, none is pinned.
+           The feed is the owner's reference behaviour: quotes travel upward
+           through a fixed-height viewport like a chat. It is switched off under
+           prefers-reduced-motion, where it becomes a scrollable column. -->
+      <div class="wu-col wu-col-voices">
+        <div class="wu-quotes" id="wuQuotes">
+
+          <div class="wu-quotes-head">
+            <p class="wu-label">آراء المشاركين</p>
+            <h3 class="wu-quote-title">ماذا يقول من حضر</h3>
+          </div>
+
+          <!-- One notice for the whole set: said once, above the viewport, and
+               never repeated inside a card. -->
+          <p class="wu-feed-notice">نماذج للعرض — تُستبدل بآراء حقيقية عند التسليم</p>
+
+          <!-- Feed viewport — the only clipping box, and the element the
+               keyboard focuses. tabindex makes it pausable without a pointer
+               (:focus-within) and, under reduced motion, scrollable by arrow
+               keys; role=region gives it a name to land on. -->
+          <div class="wu-feed">
+            <div class="wu-feed-viewport" id="wuFeed" tabindex="0" role="region"
+                 aria-label="آراء المشاركين — قائمة تتحرك للأعلى وتتوقف عند المرور عليها أو التركيز داخلها">
+              <div class="wu-feed-track">
+
+                <div class="wu-feed-set">
+                  <figure class="wu-quote-card" data-placeholder="real-quote">
+                    <blockquote><p>«أول مرة أميّز بين حركة السعر والضجيج.»</p></blockquote>
+                    <figcaption class="wu-quote-by">
+                      <strong>مشاركة</strong>
+                      <span class="wu-quote-meta">جدة · تتداول الذهب</span>
+                    </figcaption>
+                  </figure>
+
+                  <figure class="wu-quote-card" data-placeholder="real-quote">
+                    <blockquote><p>«الجزء الذي غيّر طريقتي كان إدارة المخاطر، لا المؤشرات.»</p></blockquote>
+                    <figcaption class="wu-quote-by">
+                      <strong>مشارك</strong>
+                      <span class="wu-quote-meta">الرياض · يتداول المؤشرات</span>
+                    </figcaption>
+                  </figure>
+
+                  <figure class="wu-quote-card" data-placeholder="real-quote">
+                    <blockquote><p>«صرت أنتظر إغلاق الشمعة قبل أي قرار، وهذا وحده قلّل أخطائي.»</p></blockquote>
+                    <figcaption class="wu-quote-by">
+                      <strong>مشارك</strong>
+                      <span class="wu-quote-meta">الدمام · يتداول الذهب</span>
+                    </figcaption>
+                  </figure>
+
+                  <figure class="wu-quote-card" data-placeholder="real-quote">
+                    <blockquote><p>«الورشة علّمتني أرسم المستوى بنفسي بدل أن أنسخه من أحد.»</p></blockquote>
+                    <figcaption class="wu-quote-by">
+                      <strong>مشاركة</strong>
+                      <span class="wu-quote-meta">الخبر · تتداول العملات</span>
+                    </figcaption>
+                  </figure>
+
+                  <figure class="wu-quote-card" data-placeholder="real-quote">
+                    <blockquote><p>«أول مرة أفهم لماذا فشلت صفقاتي السابقة، لا فقط كيف أفتح صفقة.»</p></blockquote>
+                    <figcaption class="wu-quote-by">
+                      <strong>مشارك</strong>
+                      <span class="wu-quote-meta">مكة · يتداول العملات</span>
+                    </figcaption>
+                  </figure>
+
+                  <figure class="wu-quote-card" data-placeholder="real-quote">
+                    <blockquote><p>«المراجعة الأسبوعية جعلتني ألتزم بالخطة بدل الحماس اللحظي.»</p></blockquote>
+                    <figcaption class="wu-quote-by">
+                      <strong>مشاركة</strong>
+                      <span class="wu-quote-meta">المدينة · تتداول المؤشرات</span>
+                    </figcaption>
+                  </figure>
+                </div>
+
+                <!-- One duplicate set keeps the wrap seamless. Hidden from AT and
+                     removed entirely under reduced motion. -->
+                <div class="wu-feed-set wu-feed-set--clone" aria-hidden="true">
+                  <figure class="wu-quote-card" data-placeholder="real-quote">
+                    <blockquote><p>«أول مرة أميّز بين حركة السعر والضجيج.»</p></blockquote>
+                    <figcaption class="wu-quote-by">
+                      <strong>مشاركة</strong>
+                      <span class="wu-quote-meta">جدة · تتداول الذهب</span>
+                    </figcaption>
+                  </figure>
+
+                  <figure class="wu-quote-card" data-placeholder="real-quote">
+                    <blockquote><p>«الجزء الذي غيّر طريقتي كان إدارة المخاطر، لا المؤشرات.»</p></blockquote>
+                    <figcaption class="wu-quote-by">
+                      <strong>مشارك</strong>
+                      <span class="wu-quote-meta">الرياض · يتداول المؤشرات</span>
+                    </figcaption>
+                  </figure>
+
+                  <figure class="wu-quote-card" data-placeholder="real-quote">
+                    <blockquote><p>«صرت أنتظر إغلاق الشمعة قبل أي قرار، وهذا وحده قلّل أخطائي.»</p></blockquote>
+                    <figcaption class="wu-quote-by">
+                      <strong>مشارك</strong>
+                      <span class="wu-quote-meta">الدمام · يتداول الذهب</span>
+                    </figcaption>
+                  </figure>
+
+                  <figure class="wu-quote-card" data-placeholder="real-quote">
+                    <blockquote><p>«الورشة علّمتني أرسم المستوى بنفسي بدل أن أنسخه من أحد.»</p></blockquote>
+                    <figcaption class="wu-quote-by">
+                      <strong>مشاركة</strong>
+                      <span class="wu-quote-meta">الخبر · تتداول العملات</span>
+                    </figcaption>
+                  </figure>
+
+                  <figure class="wu-quote-card" data-placeholder="real-quote">
+                    <blockquote><p>«أول مرة أفهم لماذا فشلت صفقاتي السابقة، لا فقط كيف أفتح صفقة.»</p></blockquote>
+                    <figcaption class="wu-quote-by">
+                      <strong>مشارك</strong>
+                      <span class="wu-quote-meta">مكة · يتداول العملات</span>
+                    </figcaption>
+                  </figure>
+
+                  <figure class="wu-quote-card" data-placeholder="real-quote">
+                    <blockquote><p>«المراجعة الأسبوعية جعلتني ألتزم بالخطة بدل الحماس اللحظي.»</p></blockquote>
+                    <figcaption class="wu-quote-by">
+                      <strong>مشاركة</strong>
+                      <span class="wu-quote-meta">المدينة · تتداول المؤشرات</span>
+                    </figcaption>
+                  </figure>
+                </div>
+
+              </div><!-- /.wu-feed-track -->
+            </div><!-- /.wu-feed-viewport -->
+          </div><!-- /.wu-feed -->
+
+        </div><!-- /.wu-quotes -->
+      </div>
+
+    </div><!-- /.wu-bento -->
+  </div>
+</section>

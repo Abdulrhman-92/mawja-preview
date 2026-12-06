@@ -1,0 +1,94 @@
+/* ==========================================================================
+   MAWJA — workshop card · the anonymous card
+
+   Tokens: --sp-1..--sp-3, --sp-7 (avatar), --fs-h3, --fs-small, --lh-en-h3,
+   --lh-ar-h3 (reserved height), --lh-ui, --fw-semibold, --fw-medium,
+   --text, --text-muted, --edge, --hairline, --surface-sunken.
+
+   Rules enforced here:
+   - no border, no box-shadow: hierarchy comes from type and space alone;
+   - the Arabic title is clamped at three lines and the space is reserved,
+     so a two-line English card and a three-line Arabic card share a height;
+   - the single 50% radius in the whole system lives on .wcard__avatar,
+     documented here so it cannot spread;
+   - the foot rule is the only line on the card.
+   ========================================================================== */
+
+.wcard {
+  display: grid;
+  gap: var(--sp-3);
+  min-inline-size: 0;
+}
+
+.wcard__title {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  min-block-size: calc(var(--fs-h3) * var(--lh-ar-h3) * 3);
+  font-size: var(--fs-h3);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-en-h3);
+  color: var(--text);
+}
+
+/* The Arabic leading floor applies even when the title is not an <h3>. */
+.wcard__title:lang(ar) {
+  line-height: var(--lh-ar-h3);
+}
+
+.wcard__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-1) var(--sp-3);
+  font-size: var(--fs-small);
+  line-height: var(--lh-ui);
+  color: var(--text-muted);
+}
+
+.wcard__meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+  min-inline-size: 0;
+}
+
+.wcard__by {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-size: var(--fs-small);
+  line-height: var(--lh-ui);
+  color: var(--text-muted);
+}
+
+/* The one documented 50% radius: a single avatar, never a token. */
+.wcard__avatar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  inline-size: var(--sp-7);
+  block-size: var(--sp-7);
+  border-radius: 50%;
+  background-color: var(--surface-sunken);
+  color: var(--text);
+  font-size: var(--fs-small);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-ui);
+}
+
+.wcard__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp-2);
+  padding-block-start: var(--sp-3);
+  border-block-start: var(--hairline) solid var(--edge);
+}
+
+.wcard__price {
+  font-size: var(--fs-h3);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-ui);
+}

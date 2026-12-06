@@ -1,0 +1,158 @@
+/* ==========================================================================
+   MAWJA — motion · four behaviours, one budget
+
+   The page was frozen because every absolute "no motion" rule was obeyed to
+   the letter. This file replaces that ban with a measured budget. It provides
+   exactly four behaviours and nothing else:
+
+     1. .reveal        content rises 14px into place, once
+     2. .reveal-media  an image settles from 1.03 to 1, then hovers to 1.02
+     3. .lift          a card rises 3px on hover
+     4. .chart-draw    an SVG line draws itself, once
+
+   HARD LIMITS — these are build rules, not taste:
+
+   - ONE reveal per section, maximum. A page that drops every reveal is a
+     wireframe again; tools/audit.sh check 11 fails it.
+   - Every entrance runs ONCE. Hover is the only repeatable gesture. Nothing
+     loops, nothing autoplays, no carousel, no marquee, no parallax, no
+     infinite keyframes.
+   - Only opacity, transform, stroke-dashoffset and border-color move. Never
+     width, height, top, left, margin or padding — no layout animation.
+   - Nothing transitions for longer than 600ms (--m-reveal is the ceiling at
+     520ms). tools/audit.sh check 08 fails a longer one.
+   - Hover is decoration, never the only carrier of meaning: no pointer-only
+     affordance may hold information a touch or keyboard reader cannot get —
+     the caption explains the image.
+   - prefers-reduced-motion: reduce disables all four and leaves the page
+     fully visible. motion.js also refuses to observe anything in that mode.
+   - No JavaScript means no hiding: the hidden half of every behaviour is
+     gated on html.js, which motion.js adds only when it actually runs. A
+     failed script leaves readable content, never a blank band.
+   ========================================================================== */
+
+/* 1 — reveal ---------------------------------------------------------------
+   Stagger lives on --i (0–4), set by the section's own CSS on its children
+   (:nth-child, never an inline style). 5 × 60ms = 240ms of overlap at most.
+   --i is declared on the root so a section may set it on a parent or on the
+   reveal itself without fighting this file's specificity. */
+
+html.js {
+  --i: 0;
+}
+
+html.js .reveal {
+  opacity: 0;
+  transform: translateY(14px);
+
+  transition:
+    opacity var(--m-reveal) var(--ease-reveal),
+    transform var(--m-reveal) var(--ease-reveal);
+  transition-delay: calc(var(--i) * 60ms);
+}
+
+html.js .reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* 2 — reveal-media ---------------------------------------------------------
+   For photographs only. The 3% overscan hides the settle; it is a scale, not
+   a zoom, and it never scrubs with the scroll position. */
+
+html.js .reveal-media {
+  transform: scale(1.03);
+  transition: transform var(--m-reveal) var(--ease-reveal);
+}
+
+html.js .reveal-media.is-in {
+  transform: none;
+}
+
+/* Hover settle — still behaviour 2, never a fifth behaviour.
+   The plate moves, not the wrapper: this keeps a .lift wrapper free to
+   translate without the two transforms fighting. On a slot whose ground is a
+   background image, put .reveal-media__plate on the element that owns it and
+   the same rule applies.
+   On a slot where .reveal-media IS the image, the element keeps its
+   --m-reveal entrance; only the hovered state is retimed to --m-hover. */
+html.js .reveal-media img,
+html.js .reveal-media .reveal-media__plate {
+  transition: transform var(--m-hover) var(--ease-hover);
+}
+
+@media (hover: hover) {
+  html.js .reveal-media:hover img,
+  html.js .reveal-media:hover .reveal-media__plate,
+  html.js img.reveal-media:hover {
+    transition-duration: var(--m-hover);
+    transition-timing-function: var(--ease-hover);
+    transform: scale(1.02);
+  }
+}
+
+/* 3 — lift -----------------------------------------------------------------
+   Hover raises the object 3px and firms its edge. NO SHADOW: the shadow
+   budget is two declarations in the whole system, both in controls.css.
+   Press lands 1px lower than rest and uses the same 90ms as every control. */
+
+.lift {
+  transition:
+    transform var(--m-hover) var(--ease-hover),
+    border-color var(--m-hover) var(--ease-hover);
+}
+
+.lift:hover {
+  transform: translateY(-3px);
+  border-color: var(--edge-strong);
+}
+
+.lift:active {
+  transform: translateY(-1px);
+  transition-duration: var(--m-press);
+}
+
+/* 4 — chart-draw -----------------------------------------------------------
+   SVG line only — never the candle bodies, never a second element. The line
+   must carry pathLength="1" so the single dash unit equals the whole path at
+   any viewBox size; stroke-dashoffset then goes 1 -> 0 in one pass. */
+
+html.js .chart-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset var(--m-reveal) var(--ease-reveal);
+}
+
+html.js .chart-draw.is-in {
+  stroke-dashoffset: 0;
+}
+
+/* Less motion means none of it, at the CSS layer too. --------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  html.js .reveal,
+  html.js .reveal-media,
+  html.js .reveal-media img,
+  html.js .reveal-media .reveal-media__plate,
+  html.js .chart-draw {
+    opacity: 1;
+    transform: none;
+    stroke-dashoffset: 0;
+    transition: none;
+    transition-delay: 0s;
+  }
+
+  .lift,
+  .lift:hover,
+  .lift:active {
+    transform: none;
+    transition: none;
+  }
+
+  html.js .reveal-media:hover img,
+  html.js .reveal-media:hover .reveal-media__plate,
+  html.js img.reveal-media:hover {
+    transform: none;
+    transition: none;
+  }
+}

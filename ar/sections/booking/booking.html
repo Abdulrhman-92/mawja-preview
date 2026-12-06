@@ -1,0 +1,47 @@
+<!-- ==================== BOOKING / WORKSHOP REGISTRATION ==================== -->
+<section id="booking" class="booking-section">
+  <div class="booking-inner">
+    <div class="booking-grid booking-grid--single">
+
+      <!-- Form Side -->
+      <div class="booking-form-col">
+
+        <div class="booking-top" dir="rtl">
+          <div class="offers-badge">
+            <span class="offers-badge-dot"></span>
+            <span>تسجيل الورشة</span>
+          </div>
+          <h2 class="booking-heading">سجّل مقعدك في الورشة</h2>
+          <p class="booking-subtitle">اترك بياناتك ويصلك تأكيد المقعد ورابط الدفع. لا يُطلب منك حساب ولا إيداع.</p>
+        </div>
+
+        <form class="booking-form" dir="rtl" novalidate onsubmit="return false;">
+          <div class="booking-fields">
+
+            <div class="booking-field booking-field--full">
+              <input type="text" name="name" placeholder="الاسم" aria-label="الاسم" required>
+            </div>
+            <div class="booking-field">
+              <input type="email" name="email" placeholder="البريد الإلكتروني" aria-label="البريد الإلكتروني" required>
+            </div>
+            <div class="booking-field">
+              <input type="tel" name="whatsapp" placeholder="واتساب (اختياري)" aria-label="رقم واتساب — اختياري">
+            </div>
+            <div class="booking-field booking-field--full">
+              <textarea name="note" rows="3" placeholder="ملاحظة" aria-label="ملاحظة"></textarea>
+            </div>
+
+          </div>
+
+          <button type="submit" class="booking-btn">أرسل طلب التسجيل</button>
+
+          <p class="booking-note">
+            الدفع عبر رابط منفصل —
+            <a href="index.html#booking" data-placeholder="registration-url">يصلك بعد تأكيد الطلب</a>
+          </p>
+        </form>
+
+      </div>
+    </div>
+  </div>
+</section>

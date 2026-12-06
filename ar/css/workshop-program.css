@@ -1,0 +1,175 @@
+/* ==========================================================================
+   MAWJA — workshop detail · program (main column)
+   --------------------------------------------------------------------------
+   The section is a grid item of the page shell's first column, so it carries
+   no max-width of its own: the shell already constrains the measure. Padding is
+   vertical only; the hero's closing rule is the line above it.
+   ========================================================================== */
+
+.wp-section {
+  min-inline-size: 0;
+  padding: 40px 0 44px;
+}
+
+/* --- head ----------------------------------------------------------------- */
+
+.wp-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 10px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--accent-ink);
+}
+
+.wp-eyebrow-rule {
+  display: block;
+  flex: none;
+  width: 22px;
+  height: 2px;
+  border-radius: 2px;
+  background-color: var(--action-600);
+}
+
+.wp-title {
+  margin: 0 0 10px;
+  font-size: clamp(24px, 2.6vw, 32px);
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--text-dark);
+  text-wrap: balance;
+}
+
+.wp-intro {
+  margin: 0 0 24px;
+  max-width: 62ch;
+  font-size: 14.5px;
+  line-height: 1.95;
+  color: var(--text-muted);
+}
+
+/* --- four blocks ---------------------------------------------------------- */
+
+.wp-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wp-block {
+  min-inline-size: 0;
+  padding: 20px 18px 22px;
+  background-color: var(--paper-100);
+  border: 1px solid var(--edge-cool);
+  border-radius: 16px;
+}
+
+.wp-block-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.wp-num {
+  font-family: var(--font-en);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  color: var(--accent-ink);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+.wp-num-rule {
+  flex: 1;
+  height: 1px;
+  background-color: color-mix(in srgb, var(--action-600) 20%, transparent);
+}
+
+.wp-block-title {
+  margin: 12px 0 6px;
+  font-size: 16.5px;
+  font-weight: 600;
+  line-height: 1.6;
+  color: var(--text-dark);
+}
+
+.wp-block-text {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.9;
+  color: var(--text-muted);
+}
+
+/* --- inventory strip ------------------------------------------------------ */
+
+.wp-inventory {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 0;
+  margin: 24px 0 0;
+  padding: 14px 0 0;
+  border-block-start: 1px solid var(--edge-cool);
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--text-muted);
+}
+
+.wp-inv-item {
+  white-space: nowrap;
+}
+
+.wp-inv-num {
+  font-family: var(--font-en);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-dark);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+  margin-inline-end: 2px;
+}
+
+.wp-inv-sep {
+  padding-inline: 9px;
+  color: var(--paper-400);
+}
+
+/* ==========================================================================
+   ≥ 768 — two columns of blocks
+   ========================================================================== */
+
+@media (min-width: 768px) {
+  .wp-section {
+    padding: 48px 0 52px;
+  }
+
+  .wp-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .wp-block {
+    padding: 22px 20px 24px;
+  }
+
+  .wp-block-title {
+    font-size: 17px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .wp-intro {
+    font-size: 15px;
+  }
+
+  .wp-block-text {
+    font-size: 14px;
+  }
+}
